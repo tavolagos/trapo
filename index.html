@@ -82,11 +82,11 @@ nav.links a{text-decoration:none}
 .icon-btn:active{transform:translateY(2px) scale(.94);box-shadow:0 1px 0 var(--shadow);transition-duration:90ms}
 .icon-btn svg{width:20px;height:20px;transition:transform var(--d-bouncy) var(--spring-bouncy)}
 [data-theme="night"] .icon-btn .sun{transform:rotate(90deg)}
-@media (max-width:780px){ nav.links a:not(.btn){display:none} .brand i{display:none} nav.links{gap:12px} }
+@media (max-width:900px){ nav.links a:not(.btn){display:none} .brand i{display:none} nav.links{gap:12px} }
 /* phones: the download button stays; the day/night switch steps aside (there is another one further down the page) */
 @media (max-width:520px){ #themeBtn,nav.links .btn .xtra{display:none} .bar{padding:12px 18px} nav.links .btn{padding-left:16px;padding-right:16px} }
 nav.links .btn{gap:.28em}
-@media (max-width:350px){ .bar{padding:12px 12px;gap:8px} nav.links{gap:8px} nav.links .btn{padding-left:12px;padding-right:12px} }
+@media (max-width:350px){ .bar{padding:12px 10px;gap:6px} .brand b{font-size:23px} nav.links{gap:8px} nav.links .btn{padding-left:12px;padding-right:12px} }
 .btn{white-space:nowrap}
 
 /* ---- hero ---- */
@@ -118,19 +118,19 @@ nav.links .btn{gap:.28em}
 .pg-foot{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;margin-top:18px}
 .pg-foot .spec-wrap{margin-top:0}
 .pg .fabric-text{margin-top:16px;min-height:4.6em}
-.pg .demo-pic img{transition:opacity .08s linear;transform:none}
-.pg .demo-pic.fading img{opacity:0 !important;transition:opacity .14s ease}
-@media (max-width:860px){ .pg{padding:22px} .pg-main,.pg-foot{grid-template-columns:1fr;gap:18px} .pg .chips{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.pg .demo-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.strip{display:block;width:100%;height:52px;margin-top:16px}
+@media (max-width:860px){ .pg{padding:22px} .pg-main,.pg-foot{grid-template-columns:1fr;gap:18px} .pg-main .knobbox{order:2} .pg .fabric-text{min-height:0} .pg .chips{grid-template-columns:repeat(5,minmax(0,1fr))} }
 @media (max-width:560px){ .pg .chip{font-size:0;gap:0;justify-content:center;padding:8px 0} .pg .chip svg{margin:0} }
 .knobbox{text-align:center}
 .knobbox .label{font-style:italic;font-size:26px}
 .bigknob{width:230px;height:230px;margin:8px auto 0;display:block;cursor:grab;touch-action:none;border-radius:50%;outline:none}
 .bigknob:active{cursor:grabbing}
 .bigknob:focus-visible{outline:2px dashed var(--ink);outline-offset:6px}
-.bigknob .cap{transition:transform .12s ease}
-.bigknob:active .cap{transform:scale(.985)}
-.readout{font-size:24px;margin-top:6px;font-variant-numeric:tabular-nums}
-.readout small{color:var(--muted);font-size:18px;font-style:italic}
+.bigknob .cap{transform-origin:115px 115px;transition:transform var(--d-snappy) var(--spring-snappy)}
+.bigknob:hover .cap{transform:scale(1.02)} .bigknob:active .cap{transform:scale(.97)}
+.readout{display:inline-block;font-size:21px;margin-top:10px;padding:5px 20px 6px;border-radius:999px;background:var(--ink);color:var(--paper);font-variant-numeric:tabular-nums}
+.readout small{opacity:.6;font-size:18px}
 .knob-hint{color:var(--muted);font-style:italic;font-size:16px;margin-top:4px}
 .pg .demo-controls{justify-content:center}
 .pressbox{margin-top:22px}
@@ -140,9 +140,9 @@ nav.links .btn{gap:.28em}
 .seg button+button{border-left:1px solid var(--hairline)}
 .seg button[aria-checked="true"]{background:var(--ink);color:var(--paper)}
 .seg button:focus-visible{outline:2px dashed var(--ink);outline-offset:-5px}
-.pg .demo-pic .lift{position:absolute;inset:0;z-index:5;opacity:0;background-repeat:no-repeat;background-size:100% 800%;background-position:0 0;pointer-events:none}
 @media (min-width:861px){ .pg .chip{flex-direction:row;justify-content:center;gap:12px;padding:12px 10px;font-size:20px} .pg .chip svg{width:30px;height:30px} }
-.bigknob .arc-bg{stroke:var(--track)} .bigknob .arc-val{stroke:var(--accent)}
+.bigknob .arc-bg{stroke:var(--track)} .bigknob .arc-val{stroke:var(--fab,var(--accent));transition:stroke .4s ease}
+.bigknob .tick{stroke:var(--hairline);stroke-width:2.4;stroke-linecap:round;transition:stroke .25s ease} .bigknob .tick.on{stroke:var(--ink)}
 .bigknob .cap-face{fill:var(--sheet);stroke:var(--ink)} .bigknob .cap-shadow{fill:var(--shadow)} .bigknob .pointer{stroke:var(--ink)}
 
 /* ---- preset tour ---- */
@@ -190,6 +190,19 @@ nav.links .btn{gap:.28em}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.12s}.reveal.d3{transition-delay:.18s}
 
+/* ---- the videos' moves: letters blur in one by one, a ring on every click, the cloth sweep, the card that flips in ---- */
+html.fx h1.reveal,html.fx h2.reveal{transform:none;transition:none}
+.ltr{position:relative;animation:ltr var(--d-bouncy) var(--spring-bouncy) both,ltrIn .2s linear both;animation-delay:calc(var(--i)*26ms)}
+@keyframes ltr{from{top:.24em}to{top:0}}
+@keyframes ltrIn{from{opacity:0;filter:blur(.12em)}to{opacity:1;filter:blur(0)}}
+.ring{position:fixed;z-index:60;width:0;height:0;pointer-events:none}
+.ring::after{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:2.5px solid var(--accent);animation:ring .6s cubic-bezier(.2,.7,.3,1) both}
+@keyframes ring{from{transform:scale(.4);opacity:.8}to{transform:scale(1);opacity:0;border-width:.5px}}
+.sweep{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+html.instant *,html.instant *::before,html.instant *::after{transition:none !important}
+html.fx .join.reveal{transform:perspective(1200px) rotateY(86deg)} html.fx .join.reveal.in{transform:perspective(1200px) rotateY(0deg)}
+.ending{display:block;width:min(560px,100%);aspect-ratio:560/290;margin:0 auto -6px;cursor:pointer}
+
 /* ---- switch (TRAPO off / on) ---- */
 .switch{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px;color:var(--ink);font-style:italic;font-size:17px}
 .switch .track{position:relative;width:58px;height:32px;border-radius:999px;border:1.5px solid var(--ink);background:var(--track);transition:background-color .35s ease}
@@ -215,7 +228,25 @@ nav.links .btn{gap:.28em}
 .progress i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--ink)}
 
 /* ---- listen ---- */
-.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px;margin-top:34px}
+/* ---- videos ---- */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:34px auto 0;max-width:940px}
+.vid{margin:0}
+.vid-box{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1.5px solid var(--ink);background:#1f1c19;box-shadow:0 4px 0 var(--shadow),0 20px 46px var(--glow)}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.vid-play{appearance:none;position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:end center;padding-bottom:9%;color:var(--ink)}
+.vid-play span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--sheet);border:1.5px solid var(--ink);box-shadow:0 4px 0 var(--shadow);transition:transform var(--d-bouncy) var(--spring-bouncy),opacity .2s ease}
+.vid-play svg{width:28px;height:28px}
+.vid-play:hover span{transform:scale(1.07)} .vid-play:active span{transform:scale(.94)}
+.vid-play:focus-visible{outline:2px dashed var(--sheet);outline-offset:-10px;border-radius:20px}
+.vid.on .vid-play{display:none}
+.vid figcaption{margin-top:16px;padding:0 4px} .vid figcaption b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:18.5px;line-height:1.35} .vid figcaption span{color:var(--muted);font-style:italic;font-size:17.5px}
+/* phones: swipe sideways, with the next one peeking in */
+@media (max-width:760px){ .vids{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -24px 0;padding:4px 24px 14px;scrollbar-width:none} .vids::-webkit-scrollbar{display:none} .vid{flex:0 0 min(70vw,290px);scroll-snap-align:center} }
+/* ---- socials ---- */
+.social a{margin-right:14px}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+@media (max-width:1100px){ .clips{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){ .clips{grid-template-columns:1fr} }
 .clip{padding:22px;transition:transform var(--d-bouncy) var(--spring-bouncy),box-shadow .4s ease,background-color .5s ease,border-color .5s ease}
 .clip.playing{transform:translateY(-4px);box-shadow:0 22px 50px var(--glow)}
 .clip .src{color:var(--muted);font-style:italic;font-size:17px}
@@ -363,6 +394,31 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<!-- ============ WATCH ============ -->
+<section id="watch">
+  <div class="wrap">
+    <h2 class="reveal" data-i18n="wa.title">See it move</h2>
+    <p class="lede reveal" data-i18n="wa.lede">Sound on. It's the real plugin, on real beats.</p>
+    <div class="vids">
+      <figure class="vid reveal">
+        <div class="vid-box"><video playsinline loop preload="none" poster="assets/img/watch-drumbeat.webp" src="assets/video/watch-drumbeat.mp4" width="720" height="1280"></video>
+          <button class="vid-play" type="button" aria-label="Play the video: Got a drumbeat?" data-i18n-aria="wa.dp"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg></span></button></div>
+        <figcaption><b>Got a drumbeat?</b><span data-i18n="wa.d">One TRAPO on the drums, another on the master.</span></figcaption>
+      </figure>
+      <figure class="vid reveal">
+        <div class="vid-box"><video playsinline loop preload="none" poster="assets/img/watch-one-knob.webp" src="assets/video/watch-one-knob.mp4" width="720" height="1280"></video>
+          <button class="vid-play" type="button" aria-label="Play the video: One knob" data-i18n-aria="wa.kp"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg></span></button></div>
+        <figcaption><b>One knob.</b><span data-i18n="wa.k">From one layer of wool to six.</span></figcaption>
+      </figure>
+      <figure class="vid reveal">
+        <div class="vid-box"><video playsinline loop preload="none" poster="assets/img/watch-under-the-cloth.webp" src="assets/video/watch-under-the-cloth.mp4" width="720" height="1280"></video>
+          <button class="vid-play" type="button" aria-label="Play the video: Something's under here" data-i18n-aria="wa.up"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg></span></button></div>
+        <figcaption><b>Something's under here.</b><span data-i18n="wa.u">Beat by tavolagos, with a TRAPO on almost every track.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ LISTEN ============ -->
 <section id="listen">
   <div class="wrap">
@@ -419,13 +475,14 @@ footer a{color:var(--muted)}
         <div class="knobbox">
           <div class="label">thickness</div>
           <svg class="bigknob" viewBox="0 0 230 230" role="slider" tabindex="0" aria-label="Thickness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" data-i18n-aria="t.knob">
+            <g class="ticks"></g>
             <path class="arc-bg" fill="none" stroke-width="13" stroke-linecap="round"/>
             <path class="arc-val" fill="none" stroke-width="13" stroke-linecap="round"/>
             <g class="cap"><circle cx="115" cy="119" r="74" class="cap-shadow"/><circle cx="115" cy="115" r="74" class="cap-face" stroke-width="2.5"/>
             <line class="pointer" x1="115" y1="115" x2="115" y2="62" stroke-width="5" stroke-linecap="round"/></g>
           </svg>
           <div class="readout"><span data-tval>40 %</span> <small>·</small> <span data-tlayers>3.0 layers</span></div>
-          <div class="knob-hint" data-i18n="t.hint">drag up or down, scroll, or use the arrow keys</div>
+          <div class="knob-hint" data-i18n="t.hint">drag it, scroll, or use the arrow keys</div>
           <div class="pressbox">
             <div class="label small">press</div>
             <div class="seg" role="radiogroup" aria-label="Press" data-i18n-aria="t.press"><button type="button" role="radio" aria-checked="true" tabindex="0" data-press="0" data-i18n="t.p0">off</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-press="1" data-i18n="t.p1">light</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-press="2" data-i18n="t.p2">heavy</button></div>
@@ -433,7 +490,8 @@ footer a{color:var(--muted)}
           </div>
         </div>
         <div>
-          <div class="demo-pic" role="img" aria-label="The cloth in TRAPO, in the chosen fabric and thickness" data-i18n-aria="t.pic"><img class="day-only" data-k="0" alt=""><img class="day-only" data-k="1" alt=""><img class="day-only" data-k="2" alt=""><img class="day-only" data-k="3" alt=""><img class="day-only" data-k="4" alt=""><img class="day-only" data-k="5" alt=""><img class="night-only" data-k="0" alt=""><img class="night-only" data-k="1" alt=""><img class="night-only" data-k="2" alt=""><img class="night-only" data-k="3" alt=""><img class="night-only" data-k="4" alt=""><img class="night-only" data-k="5" alt=""><div class="lift" aria-hidden="true"></div></div>
+          <div class="demo-pic" role="img" aria-label="The cloth in TRAPO, in the chosen fabric and thickness" data-i18n-aria="t.pic"><canvas aria-hidden="true"></canvas></div>
+          <canvas class="strip" aria-hidden="true"></canvas>
           <div class="fabric-text swap" aria-live="polite"><h3 data-fname>wool</h3><p data-fdesc>Warm and cosy, with hairy fuzz, a round low end and a little bounce.</p></div>
         </div>
       </div>
@@ -445,7 +503,7 @@ footer a{color:var(--muted)}
         </div>
         <div class="spec-wrap"><canvas class="spec" aria-hidden="true"></canvas><div class="spec-legend" aria-hidden="true"><span><i></i><span data-i18n="sp.fill">what you hear</span></span><span><i class="line"></i><span data-i18n="sp.line">the other one</span></span></div></div>
       </div>
-      <p class="meta" data-i18n="f.meta">Every fabric at 1 to 6 layers, with Press off, light (35 %) or heavy (75 %), is a real render of the same beat through TRAPO, everything else as it starts. Between the knob's steps, the page blends the two nearest.</p>
+      <p class="meta" data-i18n="f.meta">Every fabric at 1 to 6 layers, with Press off, light (35 %) or heavy (75 %), is a real render of the same beat through TRAPO, everything else as it starts. Between the knob's steps, the page blends the two nearest. The cloth is the plugin's own simulation, running live: drag it to turn it.</p>
     </div>
   </div>
 </section>
@@ -569,6 +627,7 @@ footer a{color:var(--muted)}
 <!-- ============ DOWNLOAD ============ -->
 <section id="download" class="download">
   <div class="wrap">
+    <canvas class="ending" aria-hidden="true"></canvas>
     <h2 class="reveal" data-i18n="dl.title">Free while it's in beta</h2>
     <p class="lede reveal" style="max-width:640px;margin-left:auto;margin-right:auto" data-i18n="dl.lede">The zip has the installer, the manual and a short "Read me first".</p>
     <div class="cta reveal" data-downloads></div>
@@ -587,10 +646,12 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span>TRAPO by Chunche Labs · <a href="mailto:tavolagoss.beats@gmail.com">tavolagoss.beats@gmail.com</a></span>
+    <span class="social" data-social hidden></span>
     <span data-i18n="ft.tm">VST is a trademark of Steinberg Media Technologies GmbH. Audio Unit is a trademark of Apple Inc. Set in EB Garamond and Libre Baskerville (SIL Open Font License).</span>
   </div>
 </footer>
 
+<script src="assets/js/cloth.js?v=1"></script>
 <script>
 (() => {
   "use strict";
@@ -607,6 +668,8 @@ footer a{color:var(--muted)}
     "v.beta": "Gratis durante la beta", "v.latest": "Última versión",
     "h.formats": " · VST3, AU y CLAP · Mac y Windows",
     "h.what": "<b>Breathing Blanket</b> sobre el beat completo. El fantasma escucha contigo.",
+    "wa.title": "Míralo moverse", "wa.lede": "Con sonido. Es el plugin real, con beats de verdad.",
+    "wa.d": "Un TRAPO en la batería y otro en el master.", "wa.k": "De una capa de lana a seis.", "wa.u": "Beat de tavolagos, con un TRAPO en casi todas las pistas.",
     "l.title": "Escucha",
     "l.lede": "Dale play y luego apaga y enciende TRAPO. El mismo loop, con y sin la tela. El dibujo muestra lo que cambia.",
     "l.src1": "batería", "l.src2": "teclados", "l.src3": "bajo", "l.src4": "el beat completo",
@@ -614,9 +677,9 @@ footer a{color:var(--muted)}
     "l.note3": "Un bajo de sintetizador se redondea, con los agudos guardados.", "l.note4": "La fiesta del vecino.",
     "sp.fill": "lo que escuchas", "sp.line": "la otra versión",
     "t.p0": "apagado", "t.p1": "ligero", "t.p2": "fuerte", "t.phint": "el compresor: una pesa sobre la tela",
-    "t.hint": "arrastra hacia arriba o abajo, usa la rueda o las flechas",
+    "t.hint": "arrástrala, usa el scroll o las flechas",
     "f.title": "Elige una tela y gira la perilla", "f.lede": "Las grandes decisiones en TRAPO: qué tela, cuántas capas y qué tan fuerte presiona la pesa. Prueba cualquier combinación mientras suena.",
-    "f.meta": "Cada tela de 1 a 6 capas, con Press apagado, ligero (35 %) o fuerte (75 %), es un render real del mismo beat por TRAPO, todo lo demás como arranca. Entre los pasos de la perilla, la página mezcla los dos más cercanos.",
+    "f.meta": "Cada tela de 1 a 6 capas, con Press apagado, ligero (35 %) o fuerte (75 %), es un render real del mismo beat por TRAPO, todo lo demás como arranca. Entre los pasos de la perilla, la página mezcla los dos más cercanos. La tela es la misma simulación del plugin, en vivo: arrástrala para girarla.",
     "p.title": "Prueba los presets", "p.lede": "Ocho de los 167, sobre el mismo beat. Toca uno mientras suena.",
     "p.meta": "Con el volumen igualado al original, para que escuches el carácter y no el volumen. En TRAPO, deja el mouse sobre cualquier preset para escucharlo en tu propia pista.",
     "x.title": "Qué hace",
@@ -660,6 +723,7 @@ footer a{color:var(--muted)}
   };
   const ES_ARIA = {
     "h.video": "La ventana de TRAPO: una tela de lana con ojos de fantasma sobre un parlante, con una pesa encima, respirando con el beat",
+    "wa.dp": "Reproducir el video: Got a drumbeat?", "wa.kp": "Reproducir el video: One knob", "wa.up": "Reproducir el video: Something's under here",
     "h.play": "Reproducir el beat", "t.play": "Reproducir la demo de telas", "t.knob": "Thickness", "t.press": "Press", "t.pic": "La tela en TRAPO, con la tela y el grosor elegidos", "p.play": "Reproducir los presets", "p.group": "Preset"
   };
   const WORDS = {
@@ -790,7 +854,40 @@ footer a{color:var(--muted)}
     $('meta[name="theme-color"]').content = t === "night" ? "#1f1c19" : "#f4f0e7";
     readColours(); runHeroVideo(); drawIdle();
   };
-  const toggleTheme = () => { const t = document.documentElement.dataset.theme === "night" ? "day" : "night"; setTheme(t); store.set("trapo-theme", t); };
+  // day / night, as in "Under the cloth": a wool cloth sweeps up over the page and the look changes underneath
+  let sweeping = null;
+  const sweep = change => {
+    if (sweeping) { sweeping(); return; }
+    const cv = document.createElement("canvas"); cv.className = "sweep"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
+    const g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, CH = H * 1.45, DUR = 980, t0 = performance.now();
+    let done = false;
+    const swap = () => { if (done) return; done = true; const r = document.documentElement; r.classList.add("instant"); change(); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove("instant"))); };
+    // the folds, drawn once
+    const tex = document.createElement("canvas"); tex.width = Math.ceil(W / 3); tex.height = 1; const q = tex.getContext("2d");
+    for (let x = 0; x < tex.width; x++) { const u = x / tex.width * Math.max(1, W / 900), k = 0.8 + 0.24 * (0.5 + 0.3 * Math.sin(u * 17) + 0.2 * Math.sin(u * 41 + 1) + 0.1 * Math.sin(u * 93)); q.fillStyle = `rgb(${201 * k | 0},${154 * k | 0},${91 * k | 0})`; q.fillRect(x, 0, 1, 1); }
+    let id = 0;
+    const end = () => { cancelAnimationFrame(id); swap(); cv.remove(); sweeping = null; };
+    const frame = now => {
+      const p = Math.min(1, (now - t0) / DUR), e = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+      const top = H + 60 - e * (H + CH + 120), t = p * 5;
+      if (top < -40 && top + CH > H + 40 || p > 0.62) swap();
+      const hem = (x, base, a, s) => base + a * Math.sin(x * 0.011 + t * s) + a * 0.5 * Math.sin(x * 0.027 - t);
+      g.clearRect(0, 0, W, H); g.save(); g.beginPath(); g.moveTo(-10, hem(-10, top, 16, 1.6));
+      for (let x = 0; x <= W + 10; x += 14) g.lineTo(x, hem(x, top, 16, 1.6));
+      for (let x = W + 10; x >= -14; x -= 14) g.lineTo(x, hem(x, top + CH, 22, 2));
+      g.closePath(); g.save(); g.clip(); g.imageSmoothingEnabled = true; g.drawImage(tex, 0, 0, tex.width, 1, 0, 0, W, H); g.restore();
+      g.strokeStyle = "#2a2622"; g.lineWidth = 4; g.stroke(); g.restore();
+      const R = Math.min(34, W * 0.06), ey = top + CH * 0.42;
+      for (const sg of [-1, 1]) { g.fillStyle = "#2a2622"; g.beginPath(); g.ellipse(W / 2 + sg * R * 1.7, ey, R * 0.72, R * 1.1, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(W / 2 + sg * R * 1.7 - R * 0.16, ey - R * 0.5, R * 0.2, 0, 7); g.fill(); }
+      if (p < 1) id = requestAnimationFrame(frame); else end();
+    };
+    sweeping = end; id = requestAnimationFrame(frame);
+  };
+  const toggleTheme = () => {
+    if (sweeping) { sweeping(); return; }
+    const t = document.documentElement.dataset.theme === "night" ? "day" : "night", go = () => { setTheme(t); store.set("trapo-theme", t); };
+    if (reduce) go(); else sweep(go);
+  };
 
   /* ---------- header line, hero tilt ---------- */
   const header = $("#top"), screen = $(".stage .screen");
@@ -808,7 +905,26 @@ footer a{color:var(--muted)}
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  if (!reduce) document.documentElement.classList.add("fx");
+  // headlines come in letter by letter, blur to sharp, then turn back into plain text
+  const letters = el => {
+    if (reduce || !/^H[12]$/.test(el.tagName)) return;
+    const plain = el.innerHTML; let i = 0;
+    const texts = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) texts.push(w.currentNode);
+    texts.forEach(n => {
+      const f = document.createDocumentFragment();
+      for (const c of n.data) { if (/\s/.test(c)) { f.append(c); i++; continue; } const s = document.createElement("span"); s.className = "ltr"; s.style.setProperty("--i", i++); s.textContent = c; f.append(s); }
+      n.replaceWith(f);
+    });
+    setTimeout(() => { if ($(".ltr", el)) el.innerHTML = plain; }, i * 26 + 1100);
+  };
+  // a ring spreads from what you click, as in the videos
+  if (!reduce) document.addEventListener("click", e => {
+    const b = e.target.closest(".play,.switch,.chip,.pchip,.seg button,.icon-btn,.vid-play"); if (!b) return;
+    const r = ($(".track", b) || $("span", b.closest(".vid-play") || document.createElement("i")) || b).getBoundingClientRect(), o = document.createElement("i");
+    o.className = "ring"; o.style.left = r.left + r.width / 2 + "px"; o.style.top = r.top + r.height / 2 + "px"; document.body.append(o); setTimeout(() => o.remove(), 650);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); letters(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   $$(".reveal").forEach(el => io.observe(el));
 
   /* ---------- downloads: the right one first, straight from GitHub ---------- */
@@ -899,7 +1015,16 @@ footer a{color:var(--muted)}
       g.stroke(); g.setLineDash([]);
     }
   };
-  const drawIdle = () => $$("canvas.spec").forEach(cv => { if (!cv._live) drawBaseline(cv); });
+  // before you press play: the loop's average spectrum, measured from the same files, drawn faintly
+  const IDLE = {"hero-dry": "6767757575757575737372726865656767666666656461616359556060565652515252495249484841414134373633323330302927282726262626252525262626262626262627262626262627272626", "hero-wet": "7070777777777777747473736965656767676868676663626561566161575752515252495148464639383830333127252521211815151210080603010000000000000000000000000000000000000000", "drums-dry": "6767757575757575696963636262626260575453555546413633323029272625242423232322222222232222222323232323242324242424252424252525252625252626262626262726272726272626", "drums-wet": "6666747474747474686863636161615957535049515141342926252323212121201919181818181818181818171817171717171616161615161414131312121010080806050402000000000000000000", "keys-dry": "0606060609090915151919193030495861657171716969717368637171666659626259576159575742474718403122212502070700000000000000000000000000000000000000000000000000000000", "keys-wet": "2222222222222224242626273333495862667272727272747671677474696960595952535856525235343406271104000300000000000000000000000000000000000000000000000000000000000000", "bass-dry": "2929515166666674747575757164667171717272706764676965596262585758545856555451505047454540424339383934353329312726262521212018171314131009090605020301000000000000", "bass-wet": "2929515166666674747575757164667171717171706663666864576161575656525554525248464643414135363732313024252217171210090600000000000000000000000000000000000000000000", "beat-dry": "6767757575757575737372726865656767666666656461616359556060565652515252495249484841414134373633323329302927282726272626252526262626262626262626262626272626272725", "beat-wet": "7575828282818181737367676155555757565858575551504743343030181716161614090507070500000000000000000000000000000000000000000000000000000000000000000000000000000000"};
+  const idleOf = n => Array.from({ length: BANDS }, (_, i) => +IDLE[n].substr(i * 2, 2) / 99);
+  const drawRest = cv => {
+    const card = cv.closest("[data-dry]");
+    if (!card || !IDLE[card.dataset.dry]) return drawBaseline(cv);
+    const on = $(".switch", card).getAttribute("aria-checked") === "true", a = idleOf(card.dataset.wet), b = idleOf(card.dataset.dry);
+    cv.style.opacity = 0.42; drawSpectrum(cv, on ? a : b, on ? b : a);
+  };
+  const drawIdle = () => $$("canvas.spec").forEach(cv => { if (!cv._live) drawRest(cv); });
 
   let active = null;                              // only one thing plays at a time
   class Looper {
@@ -908,32 +1033,56 @@ footer a{color:var(--muted)}
       this.prog = $(".progress i", el); this.canvas = opts.canvas || $("canvas.spec", el);
       this.other = opts.other || (sel => sel === names[0] ? names[1] : names[0]);
       this.video = opts.video || null;
+      this.near = opts.near || null;               // sorts the loops by how soon they're needed: the first three start, the rest arrive while it plays
+      this.resolve = opts.resolve || (g => g);     // what to play while a wanted loop is still on its way
+    }
+    addSrc(n, buf, t, p, gain) {
+      const c = audioCtx(), nodes = this.nodes, s = c.createBufferSource(); s.buffer = buf; s.loop = true; s.loopStart = LOOP_START; s.loopEnd = Math.min(LOOP_END, buf.duration);
+      const g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(gain, t, 0.015);
+      const an = c.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0.8; an.minDecibels = -110; an.maxDecibels = -10;
+      s.connect(g).connect(nodes.master); s.connect(an).connect(sink); s.start(t, Math.min(p, buf.duration - 0.01));
+      nodes.srcs[n] = s; nodes.gains[n] = g; nodes.ans[n] = an;
+    }
+    where(t) { const pos = t - this.nodes.t0; return pos < LOOP_END ? Math.max(0, pos) : LOOP_START + ((pos - LOOP_START) % CYCLE); }
+    async fill() {
+      const nodes = this.nodes, names = this.names;
+      for (const n of this.near(names)) {
+        if (this.nodes !== nodes || this.names !== names) return;
+        if (nodes.srcs[n]) continue;
+        let b; try { b = await load(n); } catch (e) { continue; }
+        if (this.nodes !== nodes || this.names !== names || nodes.srcs[n]) return;
+        const t = audioCtx().currentTime + 0.03; this.addSrc(n, b, t, this.where(t), 0);
+        if (this.gainsWanted) this.mixTo(this.gainsWanted);
+      }
     }
     async toggle() { if (this.nodes) this.stop(); else await this.start(); }
     async start() {
       if (active && active !== this) active.stop();
       active = this;
+      pauseVids();
       const playBtn = $(".play", this.el);
       playBtn.classList.add("loading");
       const c = audioCtx(); if (c.state === "suspended") await c.resume();
-      let bufs;
-      try { bufs = await Promise.all(this.names.map(load)); } catch (e) { playBtn.classList.remove("loading"); return; }
+      let bufs; const first = this.near ? this.near(this.names).slice(0, 3) : this.names;
+      try { bufs = await Promise.all(first.map(load)); } catch (e) { playBtn.classList.remove("loading"); return; }
       playBtn.classList.remove("loading");
       if (active !== this) return;
       const t0 = c.currentTime + 0.06;
       const master = c.createGain(); master.gain.value = 0; master.connect(c.destination);
       master.gain.setTargetAtTime(1, t0, 0.012);
-      this.nodes = { master, t0, srcs: {}, gains: {}, ans: {} };
-      this.names.forEach((n, i) => {
+      const out = c.createAnalyser(); out.fftSize = 2048; out.smoothingTimeConstant = 0.5; master.connect(out);
+      this.nodes = { master, out, t0, srcs: {}, gains: {}, ans: {} };
+      first.forEach((n, i) => {
         const s = c.createBufferSource(); s.buffer = bufs[i]; s.loop = true; s.loopStart = LOOP_START; s.loopEnd = Math.min(LOOP_END, bufs[i].duration);
         const g = c.createGain(); g.gain.value = this.gainsWanted ? (this.gainsWanted[n] || 0) : (n === this.sel ? 1 : 0);
         const an = c.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0.8; an.minDecibels = -110; an.maxDecibels = -10;
         s.connect(g).connect(master); s.connect(an).connect(sink); s.start(t0, 0);
         this.nodes.srcs[n] = s; this.nodes.gains[n] = g; this.nodes.ans[n] = an;
       });
+      if (this.near) { if (this.gainsWanted) this.mixTo(this.gainsWanted); this.fill(); }
       this.el.classList.add("playing");
       playBtn.setAttribute("aria-label", W().pause);
-      if (this.canvas) this.canvas._live = true;
+      if (this.canvas) { this.canvas._live = true; this.canvas.style.opacity = ""; }
       if (this.video) runHeroVideo();
       this.tick();
     }
@@ -946,31 +1095,27 @@ footer a{color:var(--muted)}
     mixTo(gains, tc = 0.03) {                     // several sources at once (the knob blends two renders)
       this.gainsWanted = gains;
       if (!this.nodes) return;
+      gains = this.resolve(gains, this.nodes.gains); if (!gains) return;
       const t = audioCtx().currentTime;
       Object.entries(this.nodes.gains).forEach(([n, g]) => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(gains[n] || 0, t, tc); });
     }
     async rebase(names, gains) {                  // swap to another set of loops without losing the beat
       this.names = names; this.gainsWanted = gains;
       if (!this.nodes) return;
-      const token = this.rebaseToken = (this.rebaseToken || 0) + 1;
-      let bufs; try { bufs = await Promise.all(names.map(load)); } catch (e) { return; }
+      const token = this.rebaseToken = (this.rebaseToken || 0) + 1, first = this.near ? this.near(names).slice(0, 3) : names;
+      let bufs; try { bufs = await Promise.all(first.map(load)); } catch (e) { return; }
       if (!this.nodes || token !== this.rebaseToken) return;
-      const c = audioCtx(), t = c.currentTime + 0.03, nodes = this.nodes;
-      const pos = t - nodes.t0, p = pos < LOOP_END ? Math.max(0, pos) : LOOP_START + ((pos - LOOP_START) % CYCLE);
+      const t = audioCtx().currentTime + 0.03, nodes = this.nodes, p = this.where(t);
+      const have = {}; names.forEach(n => { if (nodes.gains[n]) have[n] = 1; }); first.forEach(n => have[n] = 1);
+      const want = this.resolve(this.gainsWanted || {}, have) || {};
       Object.keys(nodes.srcs).forEach(n => {
         if (names.includes(n)) return;
         nodes.gains[n].gain.cancelScheduledValues(t); nodes.gains[n].gain.setTargetAtTime(0, t, 0.015); nodes.srcs[n].stop(t + 0.15);
         delete nodes.srcs[n]; delete nodes.gains[n]; delete nodes.ans[n];
       });
-      const want = this.gainsWanted || {};
-      names.forEach((n, i) => {
-        if (nodes.srcs[n]) { nodes.gains[n].gain.cancelScheduledValues(t); nodes.gains[n].gain.setTargetAtTime(want[n] || 0, t, 0.015); return; }
-        const s = c.createBufferSource(); s.buffer = bufs[i]; s.loop = true; s.loopStart = LOOP_START; s.loopEnd = Math.min(LOOP_END, bufs[i].duration);
-        const g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(want[n] || 0, t, 0.015);
-        const an = c.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0.8; an.minDecibels = -110; an.maxDecibels = -10;
-        s.connect(g).connect(nodes.master); s.connect(an).connect(sink); s.start(t, Math.min(p, bufs[i].duration - 0.01));
-        nodes.srcs[n] = s; nodes.gains[n] = g; nodes.ans[n] = an;
-      });
+      Object.keys(nodes.srcs).forEach(n => { nodes.gains[n].gain.cancelScheduledValues(t); nodes.gains[n].gain.setTargetAtTime(want[n] || 0, t, 0.015); });
+      first.forEach((n, i) => { if (!nodes.srcs[n]) this.addSrc(n, bufs[i], t, p, want[n] || 0); });
+      if (this.near) this.fill();
     }
     stop() {
       if (!this.nodes) return;
@@ -981,7 +1126,7 @@ footer a{color:var(--muted)}
       this.el.classList.remove("playing");
       $(".play", this.el).setAttribute("aria-label", W().play);
       if (this.prog) this.prog.style.transform = "scaleX(0)";
-      if (this.canvas) { this.canvas._live = false; drawBaseline(this.canvas); }
+      if (this.canvas) { this.canvas._live = false; drawRest(this.canvas); }
       if (this.video && reduce) this.video().pause();
       if (active === this) active = null;
     }
@@ -1007,11 +1152,17 @@ footer a{color:var(--muted)}
     }
   }
 
+  // how loud it is right now: peak of the last few milliseconds, falling the way the plugin's meter does
+  const peakBuf = new Float32Array(2048);
+  const peakOf = an => { an.getFloatTimeDomainData(peakBuf); let m = 0; for (let i = Math.max(0, an.fftSize - 1024); i < an.fftSize && i < 2048; i++) m = Math.max(m, Math.abs(peakBuf[i])); return m; };
+  const meter = get => { let v = 0; return dt => { const an = get(); return v = Math.max(an ? peakOf(an) : 0, v * Math.pow(0.8, dt * 30)); }; };
+
   const setSwitchLabel = sw => { $(".lbl", sw).textContent = sw.getAttribute("aria-checked") === "true" ? "TRAPO on" : "TRAPO off"; };
   const wireSwitch = (sw, onChange) => sw.addEventListener("click", () => {
     const on = sw.getAttribute("aria-checked") !== "true";
     sw.setAttribute("aria-checked", on); setSwitchLabel(sw);
     onChange(on);
+    drawIdle();
   });
 
   /* hero: the ghost and its beat */
@@ -1040,84 +1191,114 @@ footer a{color:var(--muted)}
     const step = k => `pg-${fabric}-${k}${suf()}`;
     const stepNames = f => [0, 1, 2, 3, 4, 5].map(k => `pg-${f}-${k}${suf()}`);
     const lp = new Looper($(".pg-foot", pgEl), stepNames(fabric).concat("beat-dry"), {
-      canvas: $("canvas.spec", pgEl), other: sel => sel === "beat-dry" ? step(Math.round(value / 20)) : "beat-dry" });
-    const pic = $(".demo-pic", pgEl), imgs = $$(".demo-pic img", pgEl);
+      canvas: $("canvas.spec", pgEl), other: sel => sel === "beat-dry" ? step(Math.round(value / 20)) : "beat-dry",
+      near: names => { const p = value / 20, far = n => n === "beat-dry" ? 0.6 : Math.abs(+n.split("-")[2] - p); return names.slice().sort((a, b) => far(a) - far(b)); },
+      resolve: (g, have) => {                     // a step that hasn't loaded yet: the nearest one that has
+        const want = Object.keys(g).filter(n => g[n] > 0.001);
+        if (want.every(n => have[n])) return g;
+        const p = value / 20, ok = stepNames(fabric).filter(n => have[n]).sort((a, b) => Math.abs(+a.split("-")[2] - p) - Math.abs(+b.split("-")[2] - p));
+        return on && ok.length ? { [ok[0]]: 1 } : null;
+      } });
+    const pic = $(".demo-pic", pgEl), touched = () => { userTouched = true; }; let userTouched = false, shown = value, vel = 0, run = 0;
     const gainsNow = () => {
       const p = value / 20, i = Math.min(4, Math.floor(p)), f = p - i, g = {};
       if (on) { g[step(i)] = Math.cos(f * Math.PI / 2); g[step(i + 1)] = Math.sin(f * Math.PI / 2); } else g["beat-dry"] = 1;
       return g;
     };
-    const blendPics = () => {
-      const p = value / 20, i = Math.min(4, Math.floor(p)), f = p - i;
-      imgs.forEach(im => { const k = +im.dataset.k; im.style.opacity = k === i ? 1 : k === i + 1 ? f : 0; im.style.zIndex = k === i ? 1 : 2; });
+    // the cloth: the plugin's own simulation, live (assets/js/cloth.js)
+    const cloth = new TrapoCloth($("canvas", pic), { still: reduce });
+    cloth.level = meter(() => lp.nodes && (lp.nodes.ans["beat-dry"] || lp.nodes.out));
+    cloth.drag(pic);
+    addEventListener("pointermove", e => cloth.lookAt(e.clientX, e.clientY), { passive: true });
+    const NIGHTFAB = { silk: "#d9a99d", cotton: "#b9b1a4", wool: "#d9a866", felt: "#c09aa0", denim: "#8fa8d0" }, DAYFAB = { silk: "#b8786a", cotton: "#8d8576", wool: "#9b6a2e", felt: "#7a5a5e", denim: "#3f5577" };
+    const fabColour = () => (document.documentElement.dataset.theme === "night" ? NIGHTFAB : DAYFAB)[fabric];
+    const paintFab = () => pgEl.style.setProperty("--fab", fabColour());
+    new MutationObserver(() => { paintFab(); drawStrip(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    // the sound going by: loud and soft in the fabric's colour, the highs as dark spikes on top (thick cloth takes them away)
+    const strip = $(".strip", pgEl), REST = "8376573935282926312323235128252325262309078280735346323428280978725349393439331210100819272625232222827858473534303034333025542527252627261106727755554335353220058369584731354428141008062325262623222299735742382923242624232445362522242526110775846551353726292507866857493630493613090907272826272622229268503439352723242725213928242022222208067189605039363025200788695748363344311211080625302626252222", hist = [];
+    let stripAcc = 0;
+    const drawStrip = () => {
+      const c = prepCanvas(strip); if (!c) return;
+      const { g, w, h } = c, gap = 5, n = Math.floor(w / gap), mid = h / 2, liveNow = !!lp.nodes; g.lineCap = "round";
+      for (let i = 0; i < n; i++) {
+        const q = liveNow ? hist[hist.length - 1 - i] : null, x = w - 3 - i * gap;
+        const v = liveNow ? (q ? q[0] : 0) : +REST.substr(((199 - i % 200) * 2), 2) / 99 * 0.8;
+        g.globalAlpha = liveNow ? 0.35 + 0.65 * (1 - i / n) : 0.28; g.strokeStyle = fabColour(); g.lineWidth = 3;
+        const a = Math.max(0.8, Math.min(1, v) * (mid - 3)); g.beginPath(); g.moveTo(x, mid - a); g.lineTo(x, mid + a); g.stroke();
+        if (q && q[1] > 0.04) { const b = Math.min(1, q[1]) * (mid - 3); g.strokeStyle = colours.ink; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, mid - b); g.lineTo(x, mid + b); g.stroke(); }
+      }
+      g.globalAlpha = 1;
     };
-    const setPics = (f, fade) => {
-      const assign = () => imgs.forEach(im => { im.src = `assets/img/pg-${f}-${im.dataset.k}${suf()}-${im.classList.contains("night-only") ? "night" : "day"}.jpg`; });
-      if (!fade) { assign(); blendPics(); return; }
-      const look = document.documentElement.dataset.theme === "night" ? "night" : "day";
-      const ready = [0, 1, 2, 3, 4, 5].map(k => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = `assets/img/pg-${f}-${k}${suf()}-${look}.jpg`; }));
-      const key = `${f}${suf()}`;
-      pic.classList.add("fading");
-      Promise.all([Promise.all(ready), new Promise(ok => setTimeout(ok, 140))]).then(() => {
-        if (f !== fabric || key !== `${fabric}${suf()}`) return;
-        assign(); blendPics(); requestAnimationFrame(() => pic.classList.remove("fading"));
-      });
+    const hi = new Uint8Array(1024);
+    const sample = dt => {
+      const an = lp.nodes && lp.nodes.out; if (!an) return 0;
+      const v = peakOf(an); stripAcc += dt;
+      if (stripAcc > 0.022) {
+        stripAcc = Math.min(stripAcc - 0.022, 0.022); an.getByteFrequencyData(hi);
+        const k0 = Math.floor(5000 / (audioCtx().sampleRate / 2048)), k1 = k0 * 2; let m = 0; for (let k = k0; k < k1; k++) m += hi[k];
+        hist.push([v, Math.max(0, m / (k1 - k0) / 255 - 0.22) * 1.9]); if (hist.length > 400) hist.shift();
+      }
+      return v;
     };
-    // TRAPO off: the cloth lifts off the speaker, as in the plugin (8 rendered frames per fabric and thickness)
-    const liftEl = $(".lift", pgEl);
-    const look = () => document.documentElement.dataset.theme === "night" ? "night" : "day";
-    const liftUrl = () => `assets/img/lift-${fabric}-${Math.round(value / 20)}${suf()}-${look()}.webp`;
-    let liftRun = 0, lifted = false;
-    const frame = f => { liftEl.style.backgroundPosition = `0 ${(f / 7 * 100).toFixed(3)}%`; };
-    const withSprite = (url, then) => { const im = new Image(); im.onload = im.onerror = then; im.src = url; };
-    const animateLift = up => {
-      const id = ++liftRun, url = liftUrl();
-      lifted = up;
-      withSprite(url, () => {
-        if (id !== liftRun) return;
-        liftEl.style.backgroundImage = `url("${url}")`;
-        if (reduce) { frame(7); liftEl.style.opacity = up ? 1 : 0; return; }
-        liftEl.style.opacity = 1;
-        const t0 = performance.now(), dur = 440;
-        const step = now => {
-          if (id !== liftRun) return;
-          const x = Math.min(1, (now - t0) / dur), f = Math.min(7, Math.floor(x * 8));
-          frame(up ? f : 7 - f);
-          if (x < 1) requestAnimationFrame(step); else if (!up) liftEl.style.opacity = 0;
-        };
-        requestAnimationFrame(step);
-      });
-    };
-    const refreshLift = () => {                   // knob, fabric or look changed while the cloth is up
-      if (!lifted) return;
-      const id = ++liftRun, url = liftUrl();
-      withSprite(url, () => { if (id !== liftRun) return; liftEl.style.backgroundImage = `url("${url}")`; frame(7); liftEl.style.opacity = 1; });
-    };
-    new MutationObserver(refreshLift).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const apply = () => { lp.sel = on ? step(Math.round(value / 20)) : "beat-dry"; lp.mixTo(gainsNow()); blendPics(); refreshLift(); };
+    const apply = () => { lp.sel = on ? step(Math.round(value / 20)) : "beat-dry"; lp.mixTo(gainsNow()); wakeKnob(); };
 
     // the knob
     const knob = $(".bigknob", pgEl), A0 = -135, A1 = 135, R = 98, C = 115;
     const pt = a => { const r = (a - 90) * Math.PI / 180; return [C + R * Math.cos(r), C + R * Math.sin(r)]; };
     const arc = (a0, a1) => { const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
     $(".arc-bg", knob).setAttribute("d", arc(A0, A1));
+    const A = v => A0 + (A1 - A0) * v / 100, valArc = $(".arc-val", knob), pointer = $(".pointer", knob), chip = $(".readout", pgEl);
+    $(".ticks", knob).innerHTML = [0, 1, 2, 3, 4, 5].map(k => { const r = (A(k * 20) - 90) * Math.PI / 180, c = Math.cos(r), y = Math.sin(r); return `<line class="tick" x1="${(C + 108.5 * c).toFixed(2)}" y1="${(C + 108.5 * y).toFixed(2)}" x2="${(C + 112.5 * c).toFixed(2)}" y2="${(C + 112.5 * y).toFixed(2)}"/>`; }).join("");
+    const ticks = $$(".tick", knob); let lit = -1, glow = 0, last = 0;
     renderKnob = () => {
-      const a = A0 + (A1 - A0) * value / 100;
-      $(".arc-val", knob).setAttribute("d", value > 0.5 ? arc(A0, a) : "M0 0");
-      $(".pointer", knob).setAttribute("transform", `rotate(${a.toFixed(2)} ${C} ${C})`);
+      const v = Math.max(0, Math.min(100, shown)), a = A(Math.max(-2, Math.min(102, shown)));       // the pointer may overshoot a hair; the numbers don't
+      valArc.setAttribute("d", v > 0.5 ? arc(A0, A(v)) : "M0 0"); valArc.setAttribute("stroke-width", (13 + glow * 5).toFixed(2));
+      pointer.setAttribute("transform", `rotate(${a.toFixed(2)} ${C} ${C})`);
       knob.setAttribute("aria-valuenow", Math.round(value));
       knob.setAttribute("aria-valuetext", `${Math.round(value)} %, ${W().layers(1 + value / 20)}`);
-      $("[data-tval]", pgEl).textContent = `${Math.round(value)} %`;
-      $("[data-tlayers]", pgEl).textContent = W().layers(1 + value / 20);
+      $("[data-tval]", pgEl).textContent = `${Math.round(v)} %`;
+      $("[data-tlayers]", pgEl).textContent = W().layers(1 + v / 20);
+      const now = Math.floor(v / 20 + 0.02);
+      if (now !== lit) {                          // one more layer lands: the tick lights, the readout pops, the cloth puffs
+        const moved = lit >= 0; lit = now; ticks.forEach((t, k) => t.classList.toggle("on", k <= now));
+        if (moved && !reduce) { cloth.puff(0.9); if (chip.animate) chip.animate([{ transform: "scale(1)" }, { transform: "scale(1.09)", offset: 0.25 }, { transform: "scale(.985)", offset: 0.6 }, { transform: "scale(1)" }], { duration: 300, easing: "ease-out" }); }
+      }
     };
-    const set = v => { value = Math.max(0, Math.min(100, v)); renderKnob(); apply(); };
+    // the knob has weight: it springs to where you put it, and the cloth follows it all the way
+    const knobTick = now => {
+      run = 0;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+      const w = 2 * Math.PI / (drag ? 0.16 : 0.35), z = drag ? 0.9 : 0.7;
+      for (let i = 0; i < 4; i++) { const h = dt / 4; vel += ((value - shown) * w * w - 2 * z * w * vel) * h; shown += vel * h; }
+      if (Math.abs(value - shown) < 0.02 && Math.abs(vel) < 0.2) { shown = value; vel = 0; }
+      const v = sample(dt); glow = Math.max(v, glow * Math.exp(-dt / 0.12));
+      cloth.set({ thickness: Math.max(0, Math.min(1, shown / 100)) }); renderKnob();
+      if (lp.nodes) drawStrip();
+      if (lp.nodes || shown !== value || glow > 0.01) run = requestAnimationFrame(knobTick); else { glow = 0; last = 0; renderKnob(); hist.length = 0; drawStrip(); }
+    };
+    const wakeKnob = () => {
+      if (reduce && !lp.nodes) { shown = value; cloth.set({ thickness: value / 100 }); renderKnob(); drawStrip(); return; }
+      if (!run) { last = 0; run = requestAnimationFrame(knobTick); }
+    };
+    const set = v => { value = Math.max(0, Math.min(100, v)); apply(); };
+    // drag the cap up and down, or take the ring and turn it round
     let drag = null;
-    knob.addEventListener("pointerdown", e => { drag = { y: e.clientY, x: e.clientX, v: value }; knob.setPointerCapture(e.pointerId); knob.focus({ preventScroll: true }); e.preventDefault(); });
-    knob.addEventListener("pointermove", e => { if (!drag) return; const d = (drag.y - e.clientY) + (e.clientX - drag.x) * 0.6; set(drag.v + d * (e.shiftKey ? 0.1 : 0.45)); });
-    const end = () => drag = null;
+    const turnAt = e => { const r = knob.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; };
+    knob.addEventListener("pointerdown", e => {
+      const r = knob.getBoundingClientRect(), ring = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) > r.width * 0.34;
+      drag = { y: e.clientY, x: e.clientX, v: value, ring, a: turnAt(e) }; touched(); knob.setPointerCapture(e.pointerId); knob.focus({ preventScroll: true }); e.preventDefault();
+    });
+    knob.addEventListener("pointermove", e => {
+      if (!drag) return;
+      if (drag.ring) { const a = turnAt(e); let d = a - drag.a; d -= Math.round(d / 360) * 360; drag.a = a; drag.v = Math.max(-8, Math.min(108, drag.v + d / 2.7 * (e.shiftKey ? 0.2 : 1))); set(drag.v); return; }
+      const d = (drag.y - e.clientY) + (e.clientX - drag.x) * 0.6; set(drag.v + d * (e.shiftKey ? 0.1 : 0.45));
+    });
+    const end = () => { drag = null; };
     knob.addEventListener("pointerup", end); knob.addEventListener("pointercancel", end);
-    knob.addEventListener("wheel", e => { e.preventDefault(); set(value - Math.sign(e.deltaY) * (e.shiftKey ? 1 : 4)); }, { passive: false });
+    knob.addEventListener("wheel", e => { e.preventDefault(); touched(); set(value - Math.sign(e.deltaY) * (e.shiftKey ? 1 : 4)); }, { passive: false });
     knob.addEventListener("keydown", e => {
+      touched();
       const step = e.shiftKey ? 1 : 5, k = e.key;
       const d = k === "ArrowUp" || k === "ArrowRight" ? step : k === "ArrowDown" || k === "ArrowLeft" ? -step : k === "PageUp" ? 20 : k === "PageDown" ? -20 : null;
       if (k === "Home") { e.preventDefault(); set(0); } else if (k === "End") { e.preventDefault(); set(100); } else if (d !== null) { e.preventDefault(); set(value + d); }
@@ -1135,7 +1316,7 @@ footer a{color:var(--muted)}
       fabric = chip.dataset.fabric; moveIndicator();
       lp.rebase(stepNames(fabric).concat("beat-dry"), gainsNow());
       lp.sel = on ? step(Math.round(value / 20)) : "beat-dry";
-      setPics(fabric, true); refreshLift();
+      cloth.set({ fabric }); touched(); paintFab(); drawStrip();       // a fresh cloth drops onto the speaker
       text.classList.add("out");
       setTimeout(() => { showFabricText(); text.classList.remove("out"); }, 160);
     };
@@ -1159,7 +1340,7 @@ footer a{color:var(--muted)}
       press = p;
       lp.rebase(stepNames(fabric).concat("beat-dry"), gainsNow());
       lp.sel = on ? step(Math.round(value / 20)) : "beat-dry";
-      setPics(fabric, true); refreshLift();
+      cloth.set({ press: [0, 0.35, 0.75][press] }); touched();
     };
     segs.forEach((b, i) => {
       b.addEventListener("click", () => choosePress(b));
@@ -1169,9 +1350,30 @@ footer a{color:var(--muted)}
       });
     });
 
-    $(".play", pgEl).addEventListener("click", () => lp.toggle());
-    wireSwitch($(".switch", pgEl), v => { on = v; animateLift(!v); lp.sel = on ? step(Math.round(value / 20)) : "beat-dry"; lp.mixTo(gainsNow()); });
-    setPics(fabric, false); set(40);
+    $(".play", pgEl).addEventListener("click", async () => { touched(); await lp.toggle(); hist.length = 0; wakeKnob(); });
+    wireSwitch($(".switch", pgEl), v => { on = v; touched(); cloth.set({ lifted: !v }); lp.sel = on ? step(Math.round(value / 20)) : "beat-dry"; lp.mixTo(gainsNow()); });
+    paintFab(); drawStrip(); addEventListener("resize", drawStrip); set(40); renderKnob();
+    // the first time you see it: the cloth drops, and the knob piles on a few layers by itself to show what it does
+    if (!reduce && "IntersectionObserver" in window) {
+      const first = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        first.disconnect(); if (userTouched) return;
+        cloth.drop();
+        [[1300, 60], [1700, 80], [2100, 100], [3300, 40]].forEach(([ms, v]) => setTimeout(() => { if (!userTouched && !lp.nodes) set(v); }, ms));
+      }, { threshold: 0.6 });
+      first.observe(pic);
+    }
+  }
+
+  /* the last word: one more cloth over the speaker, watching you. Click it and it throws another fabric. */
+  const endCv = $(".ending");
+  if (endCv) {
+    const last = new TrapoCloth(endCv, { still: reduce, paper: false, floor: false, unit: 420, cy: 0.5, yaw: 0.35 }), order = ["wool", "silk", "denim", "cotton", "felt"]; let k = 0;
+    last.set({ thickness: 0.6 });
+    last.level = meter(() => active && active.nodes && active.nodes.out);
+    addEventListener("pointermove", e => last.lookAt(e.clientX, e.clientY), { passive: true });
+    endCv.addEventListener("click", () => { k = (k + 1) % order.length; last.set({ fabric: order[k] }); });
+    if (!reduce && "IntersectionObserver" in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); last.drop(); } }, { threshold: 0.5 }); o.observe(endCv); }
   }
 
   /* preset tour */
@@ -1258,6 +1460,32 @@ footer a{color:var(--muted)}
   $(".tabs").addEventListener("scroll", moveTab, { passive: true });
   addEventListener("resize", () => { moveTab(); drawIdle(); });
   if (document.fonts) document.fonts.ready.then(moveTab);
+
+  /* ---------- videos: one at a time, and never over a loop ---------- */
+  const vids = $$(".vid video");
+  const pauseVids = except => vids.forEach(v => { if (v !== except && !v.paused) v.pause(); });
+  vids.forEach(v => {
+    const box = v.closest(".vid");
+    $(".vid-play", box).addEventListener("click", () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); v.focus({ preventScroll: true }); });
+    v.addEventListener("play", () => { box.classList.add("on"); v.controls = true; pauseVids(v); if (active) active.stop(); });
+    v.addEventListener("pause", () => { if (!v.seeking) { box.classList.remove("on"); v.controls = false; } });
+  });
+  if ("IntersectionObserver" in window) {        // scrolled away: stop the sound
+    const away = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.pause(); }));
+    vids.forEach(v => away.observe(v));
+  }
+
+  /* ---------- socials: fill these in and they show up in the footer ---------- */
+  const SOCIALS = [
+    // ["Instagram", "https://www.instagram.com/..."],
+    // ["TikTok", "https://www.tiktok.com/@..."],
+    // ["X", "https://x.com/..."],
+  ];
+  $$("[data-social]").forEach(el => {
+    if (!SOCIALS.length) return;
+    el.innerHTML = SOCIALS.map(([n, u]) => `<a href="${u}" rel="me noopener" target="_blank">${n}</a>`).join("");
+    el.hidden = false;
+  });
 
   /* ---------- questions ---------- */
   $$(".faq-q").forEach(q => q.addEventListener("click", () => q.setAttribute("aria-expanded", q.getAttribute("aria-expanded") !== "true")));
