@@ -7,7 +7,14 @@
 <meta name="description" content="TRAPO is an audio effect that works like real cloth. Pick a fabric, choose how many layers, and hear your sound soften, thicken and breathe. Free during the beta. VST3, AU and CLAP for Mac and Windows.">
 <meta property="og:title" content="TRAPO by Chunche Labs">
 <meta property="og:description" content="An audio effect that works like real cloth. Throw one over your sound. Free during the beta.">
-<meta property="og:image" content="assets/img/hero-day.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tavolagos.github.io/trapo/">
+<meta property="og:image" content="https://tavolagos.github.io/trapo/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TRAPO's window: a wool cloth with ghost eyes over a speaker, and the line Throw one over your sound.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tavolagos.github.io/trapo/">
 <meta name="theme-color" content="#f4f0e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a2622'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23f4f0e7'%3ET%3C/text%3E%3C/svg%3E">
 <style>
@@ -76,7 +83,10 @@ nav.links a{text-decoration:none}
 .icon-btn svg{width:20px;height:20px;transition:transform var(--d-bouncy) var(--spring-bouncy)}
 [data-theme="night"] .icon-btn .sun{transform:rotate(90deg)}
 @media (max-width:780px){ nav.links a:not(.btn){display:none} .brand i{display:none} nav.links{gap:12px} }
-@media (max-width:520px){ nav.links a.btn{display:none} .bar{padding:12px 18px} }
+/* phones: the download button stays; the day/night switch steps aside (there is another one further down the page) */
+@media (max-width:520px){ #themeBtn,nav.links .btn .xtra{display:none} .bar{padding:12px 18px} nav.links .btn{padding-left:16px;padding-right:16px} }
+nav.links .btn{gap:.28em}
+@media (max-width:350px){ .bar{padding:12px 12px;gap:8px} nav.links{gap:8px} nav.links .btn{padding-left:12px;padding-right:12px} }
 .btn{white-space:nowrap}
 
 /* ---- hero ---- */
@@ -153,6 +163,7 @@ nav.links a{text-decoration:none}
 .tour-text p{margin:8px 0 0;color:var(--soft)}
 
 /* ---- what's new ---- */
+.news .older{margin-top:34px;padding-top:26px;border-top:1px solid var(--hairline)}
 .news{margin-top:30px;padding:30px 34px;max-width:860px}
 .news h3{font-size:24px}
 .news h3 small{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-style:italic;color:var(--muted);font-size:18px;margin-left:10px}
@@ -323,7 +334,7 @@ footer a{color:var(--muted)}
         <svg class="sun day-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="sun night-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       </button>
-      <a class="btn primary small" href="#download" data-i18n="n.download">download free</a>
+      <a class="btn primary small" href="#download" data-i18n="n.download">download<span class="xtra"> free</span></a>
     </nav>
   </div>
 </header>
@@ -519,7 +530,15 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <h2 class="reveal" data-i18n="w.title">What's new</h2>
     <div class="news sheet reveal">
-      <h3><span data-i18n="w.h">Version 0.6</span><small data-i18n="w.date">first public beta · November 2026</small></h3>
+      <h3><span data-i18n="w1.h">Version 0.6.1</span><small data-i18n="w1.date">December 2026</small></h3>
+      <ul data-i18n="w1.items">
+        <li><b>Steadier loudness.</b> A full beat now stays at about the same volume as you turn Thickness up, all the way to six layers. Your old projects and presets still open just as you left them.</li>
+        <li><b>Wear, under or over.</b> A new switch on the back of the life card puts the worn spots under the cloth, muffled with everything else.</li>
+        <li><b>The cloth stays put.</b> Loud music can't blow it off the speaker anymore, and every preset throws a fresh one.</li>
+        <li><b>Presets without interruptions.</b> The search box waits until you click it, so the spacebar keeps playing and pausing your song.</li>
+        <li><b>Fixed:</b> a rare crash when choosing a preset.</li>
+      </ul>
+      <h3 class="older"><span data-i18n="w.h">Version 0.6</span><small data-i18n="w.date">first public beta · November 2026</small></h3>
       <ul data-i18n="w.items">
         <li><b>Touch, rebuilt.</b> Held chords and pads stay steady while hits get rounded, and a new keep level switch on the back of the touch card.</li>
         <li><b>Morph.</b> Glide from sound A to sound B with one slider, automated if you like. Clicking A or B jumps straight there.</li>
@@ -581,7 +600,7 @@ footer a{color:var(--muted)}
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   /* ---------- words: English is in the page itself; Spanish here ---------- */
   const ES = {
-    "n.listen": "escuchar", "n.fabrics": "telas", "n.presets": "presets", "n.depth": "a fondo", "n.faq": "preguntas", "n.download": "descarga gratis",
+    "n.listen": "escuchar", "n.fabrics": "telas", "n.presets": "presets", "n.depth": "a fondo", "n.faq": "preguntas", "n.download": "descarga<span class=\"xtra\"> gratis</span>",
     "h.kicker": "trapo (m.): pedazo de tela que sirve para todo.",
     "h.title": "Échale un trapo<br>a tu sonido.",
     "h.pitch": "Un efecto de audio que funciona como tela de verdad. Elige una tela, decide cuántas capas, y escucha tu batería, tus teclados o tu voz suavizarse, engrosarse y respirar, como cuando le tiras algo encima al parlante.",
@@ -614,7 +633,9 @@ footer a{color:var(--muted)}
     "nb.title": "Look nocturno",
     "nb.text": "Tinta clara sobre papel oscuro, para sesiones de noche y DAWs con tema oscuro. Tres estilos de dibujo, lápiz, tinta y caricatura, en los dos looks. La ventana cambia de tamaño del 70 % al 160 %, y todos los controles funcionan con el teclado y con lectores de pantalla.",
     "nb.btn": "Pruébalo en esta página",
-    "w.title": "Novedades", "w.h": "Versión 0.6", "w.date": "primera beta pública · noviembre 2026",
+    "w.title": "Novedades", "w1.h": "Versión 0.6.1", "w1.date": "diciembre 2026",
+    "w1.items": "<li><b>Volumen más estable.</b> Un beat completo se queda casi al mismo volumen mientras subes Thickness, hasta las seis capas. Tus proyectos y presets de antes se abren tal como los dejaste.</li><li><b>Wear, debajo o encima.</b> Un nuevo interruptor atrás de la tarjeta life pone las partes gastadas debajo de la tela, apagadas junto con todo lo demás.</li><li><b>La tela no se vuela.</b> La música fuerte ya no la bota del parlante, y cada preset echa una nueva.</li><li><b>Presets sin interrupciones.</b> El buscador espera a que le hagas clic, así la barra espaciadora sigue reproduciendo y pausando tu canción.</li><li><b>Corregido:</b> un cierre inesperado, poco común, al elegir un preset.</li>",
+    "w.h": "Versión 0.6", "w.date": "primera beta pública · noviembre 2026",
     "w.items": "<li><b>Touch, rehecho.</b> Los acordes y pads sostenidos se quedan estables mientras los golpes se redondean, y hay un nuevo interruptor keep level atrás de la tarjeta touch.</li><li><b>Morph.</b> Deslízate del sonido A al sonido B con un solo slider, automatizado si quieres. Al hacer clic en A o B saltas directo ahí.</li><li><b>Blend más listo.</b> Haz clic en la tela que ya está tejida y las dos cambian de lugar.</li><li><b>Más fluido.</b> El look nocturno se dibuja tan rápido como el diurno, el texto ya no se aplasta, y cerrar la ventana en Ableton ya no lo cuelga.</li><li><b>Ayuda incluida.</b> Un botón para reportar problemas con tu equipo ya escrito, y un aviso discreto en la ventana cuando sale una versión nueva.</li>",
     "w.more": "Todas las versiones, con descargas:",
     "q.title": "Preguntas",
@@ -726,7 +747,8 @@ footer a{color:var(--muted)}
         ["wet", "Damp fabric: heavier and darker, with fewer gaps.", "Tela húmeda: más pesada y oscura, con menos huecos."],
         ["wear", "Worn spots: brief flashes of highs leak through.", "Partes gastadas: se cuelan destellos breves de agudos."]],
       back: [["rate", "How fast the cloth sways.", "Qué tan rápido se mece la tela."],
-             ["sync", "Lock the sway to the song's tempo, from 4 bars to 1/8.", "Sincroniza el vaivén con el tempo de la canción, de 4 compases a 1/8."]] },
+             ["sync", "Lock the sway to the song's tempo, from 4 bars to 1/8.", "Sincroniza el vaivén con el tempo de la canción, de 4 compases a 1/8."],
+             ["wear under", "Puts the worn spots under the cloth, muffled with everything else. Off, they stay crisp on top.", "Pone las partes gastadas debajo de la tela, apagadas junto con todo lo demás. Apagado, quedan nítidas encima."]] },
     output: { sub: ["What leaves TRAPO.", "Lo que sale de TRAPO."], front: [
         ["mix", "The original and the cloth together. Lower it for parallel processing.", "El original y la tela juntos. Bájalo para procesamiento en paralelo."],
         ["output", "The final level, with a meter and the loudest recent peak in dB.", "El nivel final, con un medidor y el pico reciente más alto en dB."]],
