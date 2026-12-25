@@ -29,7 +29,7 @@
   class TrapoCloth {
     constructor(canvas, opts = {}) {
       this.cv = canvas; this.g = canvas.getContext("2d");
-      this.o = Object.assign({ eyes: true, paper: true, floor: true, unit: 494, cy: 0.49, still: false, texture: 0.4, softness: 0.3 }, opts);
+      this.o = Object.assign({ eyes: true, paper: true, floor: true, unit: 494, cx: 0.5, cy: 0.49, zoom: 1, liftH: 1.5, bare: false, maxDpr: 2, still: false, texture: 0.4, softness: 0.3 }, opts);
       this.fabric = 2; this.thickness = 0.4; this.press = 0; this.lifted = false;
       this.yaw = opts.yaw == null ? -0.55 : opts.yaw; this.pitch = 0.32; this.spin = 0;
       this.time = 0; this.env = 0; this.prev = 0; this.lift = 0; this.off = 0; this.kickNow = 0;
@@ -159,9 +159,9 @@
     draw() {
       const cv = this.cv, cw = cv.clientWidth, ch = cv.clientHeight;
       if (!cw || !ch) return;
-      const dpr = Math.min(2, devicePixelRatio || 1), pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+      const dpr = Math.min(this.o.maxDpr, devicePixelRatio || 1), pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
       if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; this.grain = null; }
-      const g = this.g, W = this.o.unit, S = pw / W, H = ph / S, F = W * 0.95, th = this.thickness, tex = this.o.texture, night = isNight();
+      const g = this.g, W = this.o.unit, S = pw / W, H = ph / S, F = W * 0.95 * this.o.zoom, th = this.thickness, tex = this.o.texture, night = isNight();
       const boil = this.boilDrawn = Math.floor(this.time * 6), p = this.p;
       const css = (c, a) => { if (night) c = nightOf(c); return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`; };
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, pw, ph);
@@ -175,7 +175,7 @@
       }
       g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = "butt"; g.lineJoin = "round";
       const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), H0 = H * this.o.cy;
-      const P = (x, y, z) => { y -= 0.62; const x1 = x * cy - z * sy, z1 = x * sy + z * cy, zv = 6.2 - (y * sp + z1 * cp); return [W / 2 + F * x1 / zv, H0 - F * (y * cp - z1 * sp) / zv, zv]; };
+      const P = (x, y, z) => { y -= 0.62; const x1 = x * cy - z * sy, z1 = x * sy + z * cy, zv = 6.2 - (y * sp + z1 * cp); return [W * this.o.cx + F * x1 / zv, H0 - F * (y * cp - z1 * sp) / zv, zv]; };
       const seg = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
       const line = (ax, ay, bx, by, w, style, seed) => {        // drawn twice, a little off, like a pencil
         g.strokeStyle = style;
@@ -196,7 +196,7 @@
       g.fillStyle = css(INK, 0.1 * (1 - this.lift * 0.5)); g.fill();
 
       // ---- the cloth: normals, then one to three layers of it ----
-      const L = this.lift, liftY = L * L * (3 - 2 * L) * 1.5, nr = this.nr, { sx, sy: syy, sz, face } = this;
+      const L = this.lift, liftY = L * L * (3 - 2 * L) * this.o.liftH, nr = this.nr, { sx, sy: syy, sz, face } = this;
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
         const l = (j * N + Math.max(0, i - 1)) * 6, r = (j * N + Math.min(N - 1, i + 1)) * 6, u = (Math.max(0, j - 1) * N + i) * 6, d = (Math.min(N - 1, j + 1) * N + i) * 6;
         const ux = p[r] - p[l], uy = p[r + 1] - p[l + 1], uz = p[r + 2] - p[l + 2], vx = p[d] - p[u], vy = p[d + 1] - p[u + 1], vz = p[d + 2] - p[u + 2];
@@ -206,7 +206,7 @@
       }
       const layers = th > 0.67 ? 2 : th > 0.34 ? 1 : 0, quads = [], shade = this.shade || (this.shade = new Float32Array(NP));
       for (let a = 0; a < NP; a++) shade[a] = Math.abs(nr[a * 3] * LIGHT[0] + nr[a * 3 + 1] * LIGHT[1] + nr[a * 3 + 2] * LIGHT[2]);
-      for (let k = layers; k >= 0; k--) {
+      for (let k = this.o.bare ? -1 : layers; k >= 0; k--) {
         const o = 0.035 * k, K = k * NP;
         for (let a = 0; a < NP; a++) { const c = a * 6, q = P(p[c] + nr[a * 3] * o, p[c + 1] + liftY + nr[a * 3 + 1] * o, p[c + 2] + nr[a * 3 + 2] * o); sx[K + a] = q[0]; syy[K + a] = q[1]; sz[K + a] = q[2]; }
         for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) {
@@ -287,7 +287,7 @@
         const hw = F / v[4][2] * 0.035 * s; g.lineCap = "round"; g.strokeStyle = spkInk; g.lineWidth = hw + 1.5; g.stroke(); g.strokeStyle = css([216, 208, 194], 1); g.lineWidth = Math.max(1, hw - 0.9); g.stroke();
       }
 
-      if (this.o.eyes && L < 0.5) {                 // ghost eyes, on whichever side faces you
+      if (this.o.eyes && !this.o.bare && L < 0.5) {                 // ghost eyes, on whichever side faces you
         const dx = Math.sin(this.yaw), dz = Math.cos(this.yaw), side = Math.abs(dx) > Math.abs(dz);
         const fx = side ? Math.sign(dx) * (HX + 0.05) : 0, fz = side ? 0 : Math.sign(dz) * (HZ + 0.05), o2 = 0.02 + th * 0.07;
         const blink = this.time % 3.6 < 0.13 ? 0.12 : 1, squash = 1 - Math.min(1, this.env) * 0.25;
@@ -319,7 +319,7 @@
       el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
     }
     lookAt(x, y) {                                 // the eyes follow the pointer
-      const r = this.cv.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.45), d = Math.hypot(dx, dy) + 1, k = Math.min(1, d / 160) / d;
+      const r = this.cv.getBoundingClientRect(), dx = x - (r.left + r.width * this.o.cx), dy = y - (r.top + r.height * (this.o.cy - 0.04)), d = Math.hypot(dx, dy) + 1, k = Math.min(1, d / 160) / d;
       this.look = [dx * k, dy * k];
       if (this.visible && this.quiet >= 45 && !this.o.still) this.boilDrawn = -1;
     }
