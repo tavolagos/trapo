@@ -249,8 +249,8 @@ header.top.lit .brand,header.top.lit .brand i,header.top.lit nav.links>a:not(.bt
 }
 @media(prefers-reduced-motion:reduce){.head i.l,.head p{transition:none!important}}
 /* ---- film grain ---- */
-.grain{position:fixed;inset:-130px;z-index:95;pointer-events:none;opacity:.13;background-size:170px 170px;animation:grain .9s steps(1) infinite;will-change:transform}
-[data-theme="night"] .grain{opacity:.1}
+.grain{position:fixed;inset:-130px;z-index:95;pointer-events:none;opacity:.09;background-size:170px 170px;animation:grain .9s steps(1) infinite;will-change:transform}
+[data-theme="night"] .grain{opacity:.055}
 @keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-63px,41px)}28%{transform:translate(48px,-87px)}42%{transform:translate(-101px,-29px)}57%{transform:translate(77px,96px)}71%{transform:translate(-22px,-113px)}85%{transform:translate(109px,18px)}}
 @media(prefers-reduced-motion:reduce){.grain{animation:none!important}}
 /* ---- the details speak the same language as the story: same big centred type, no boxes ---- */
