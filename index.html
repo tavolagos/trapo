@@ -248,6 +248,11 @@ header.top.lit .brand,header.top.lit .brand i,header.top.lit nav.links>a:not(.bt
   #intro .btn{padding:11px 18px;font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.head i.l,.head p{transition:none!important}}
+/* ---- film grain ---- */
+.grain{position:fixed;inset:-130px;z-index:95;pointer-events:none;opacity:.13;background-size:170px 170px;animation:grain .9s steps(1) infinite;will-change:transform}
+[data-theme="night"] .grain{opacity:.1}
+@keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-63px,41px)}28%{transform:translate(48px,-87px)}42%{transform:translate(-101px,-29px)}57%{transform:translate(77px,96px)}71%{transform:translate(-22px,-113px)}85%{transform:translate(109px,18px)}}
+@media(prefers-reduced-motion:reduce){.grain{animation:none!important}}
 /* ---- the details speak the same language as the story: same big centred type, no boxes ---- */
 main section{padding-top:clamp(96px,15vh,150px)}
 .stagewin{margin-top:44px}
@@ -430,8 +435,8 @@ footer a{color:var(--muted)}
   <div class="head" data-s="8.95 9.66"><h2 data-i18n="s.felt">Felt.</h2><p data-i18n="s.pfelt">Deep and dry. Presses everything down to a thump.</p></div>
   <div class="head" data-s="9.7 10.45"><h2 data-i18n="s.denim">Denim.</h2><p data-i18n="s.pdenim">Raw grit, a hard edge.</p></div>
   <div class="head" data-s="10.5 11.95"><h2 data-i18n="s.you">Your turn.</h2><p data-i18n="s.pyou">Any fabric, any thickness, any weight. Every sound is a real render.</p></div>
-  <div class="head" data-s="11.95 13.15"><h2 data-i18n="s.press">Meet the weight.</h2><p data-i18n="s.ppress">Press: a compressor that sits on the cloth.</p></div>
-  <div class="head" data-s="13.35 14.8"><h2 data-i18n="s.cards">Every card has a back.</h2><p data-i18n="s.pcards">Tap one to turn it over.</p></div>
+  <div class="head" data-s="11.95 13.05"><h2 data-i18n="s.press">Meet the weight.</h2><p data-i18n="s.ppress">Press: a compressor that sits on the cloth.</p></div>
+  <div class="head" data-s="13.12 14.8"><h2 data-i18n="s.cards">Every card has a back.</h2><p data-i18n="s.pcards">Tap one to turn it over.</p></div>
   <div class="head" data-s="14.8 99"><h2 data-i18n="s.end">Throw one over your sound.</h2><p data-i18n="dl.title">Free while it's in beta</p></div>
   <div id="intro"><p data-i18n="s.pitch">TRAPO is an audio effect that works like real cloth over a speaker.</p><div class="cta" data-downloads></div><span class="cue" data-i18n="s.cue">scroll to look underneath</span></div>
   <button id="snd" type="button" aria-pressed="false">sound on</button>
@@ -1190,11 +1195,17 @@ footer a{color:var(--muted)}
 
   /* ================= the story: your scroll (or your hand) moves one live cloth through the page ================= */
   const stage = $("#stage");
+  // film grain over the whole page: one small tile of noise, nudged a few times a second (only moved, never redrawn, so it costs next to nothing)
+  {
+    const t = document.createElement("canvas"); t.width = t.height = 256; const g = t.getContext("2d"), im = g.createImageData(256, 256), d = im.data;
+    for (let i = 0; i < d.length; i += 4) { const n = (Math.random() + Math.random() + Math.random()) / 1.5 - 1; d[i] = d[i + 1] = d[i + 2] = n > 0 ? 255 : 0; d[i + 3] = Math.min(255, Math.abs(n) * 330); }
+    g.putImageData(im, 0, 0); const el = document.createElement("div"); el.className = "grain"; el.setAttribute("aria-hidden", "true"); el.style.backgroundImage = `url(${t.toDataURL()})`; document.body.append(el);
+  }
   let renderKnob = () => {}, showFabricText = () => {}, splitHeads = () => {};
   if (stage) {
     const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
     const night = () => document.documentElement.dataset.theme === "night";
-    const NAMES = ["silk", "cotton", "wool", "felt", "denim"], FAB0 = 6.7, FABL = 0.75, YOU = 10.5, BEND = 11.95, CARDS = 13.1, END = 14.8;
+    const NAMES = ["silk", "cotton", "wool", "felt", "denim"], FAB0 = 6.7, FABL = 0.75, YOU = 10.5, BEND = 11.95, CARDS = 12.95, END = 14.8;
     const PAPER = { day: [244, 240, 231], night: [31, 28, 25] };
     const TINT = { day: { silk: [240, 208, 203], cotton: [236, 230, 214], wool: [226, 184, 128], felt: [184, 156, 164], denim: [146, 170, 208] }, night: { silk: [84, 58, 54], cotton: [68, 63, 53], wool: [86, 61, 33], felt: [64, 49, 54], denim: [42, 55, 80] } };
     const TONE = { day: { silk: "#b8786a", cotton: "#8d8576", wool: "#8a5a20", felt: "#5e4147", denim: "#2f4878" }, night: { silk: "#e2b3a8", cotton: "#c4bcae", wool: "#d9a866", felt: "#c9a4aa", denim: "#9db4da" } };
@@ -1202,7 +1213,7 @@ footer a{color:var(--muted)}
     /* camera:    s     yaw    pitch zoom  cx    cy */
     const CAM = [[0, -0.15, 0.22, 0.95, 0.5, 0.57], [1.2, -0.15, 0.22, 1, 0.5, 0.57], [2.5, 0.35, 0.26, 1.16, 0.5, 0.57], [3.6, -0.5, 0.32, 1, 0.5, 0.57],
       [3.8, -0.55, 0.3, 0.92, 0.46, 0.57], [6.5, -0.95, 0.36, 0.97, 0.46, 0.57], [6.9, -0.5, 0.32, 1.02, 0.5, 0.56], [10.4, 0.55, 0.32, 1.02, 0.5, 0.56], [10.8, 0.25, 0.32, 0.98, 0.5, 0.55], [11.9, 0.25, 0.32, 0.98, 0.5, 0.55],
-      [12, 0.5, 0.34, 1.05, 0.5, 0.6], [12.6, 0.3, 0.44, 1.28, 0.5, 0.68], [13.1, 0.3, 0.4, 1.2, 0.5, 0.68], [13.5, 0.3, 0.3, 0.5, 0.5, 0.93], [14.6, 0.3, 0.3, 0.5, 0.5, 0.93], [14.9, -0.3, 0.3, 0.95, 0.5, 0.55], [16, -0.1, 0.3, 0.95, 0.5, 0.55]];
+      [12, 0.5, 0.34, 1.05, 0.5, 0.6], [12.6, 0.3, 0.44, 1.28, 0.5, 0.68], [12.95, 0.3, 0.4, 1.2, 0.5, 0.68], [13.5, 0.3, 0.34, 1.05, 0.5, 1.6], [14.6, 0.3, 0.34, 1.05, 0.5, 1.75], [14.9, -0.3, 0.3, 0.95, 0.5, 0.55], [16, -0.1, 0.3, 0.95, 0.5, 0.55]];
     const camAt = s => { let i = 0; while (i < CAM.length - 2 && s > CAM[i + 1][0]) i++; const a = CAM[i], b = CAM[i + 1], t = ease((s - a[0]) / (b[0] - a[0])); return a.map((v, k) => mix(v, b[k], t)); };
     const chapters = $$(".chapter").map(el => ({ el, a: +el.dataset.from, b: +el.dataset.to }));
     const heads = $$(".head", stage).map(el => { const [a, b] = el.dataset.s.split(" ").map(Number); return { el, a, b }; });
@@ -1383,7 +1394,7 @@ footer a{color:var(--muted)}
       if (!cloth.dragging && Math.abs(ds) > 0.05) { const k = Math.exp(-dt * 1.6); uYaw = (((uYaw + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; uYaw *= k; uPitch *= k; }
       setYaw = cloth.yaw = c[1] + uYaw; setPitch = cloth.pitch = clamp(c[2] + uPitch, 0.05, 1.1); uPitch = cloth.pitch - c[2];
       const w = innerWidth, H = stage.offsetHeight, fit = Math.min(small ? 1.32 : 0.86, H * (small ? 0.8 : 1.06) / w), tight = small && (inKnob || mine);
-      Object.assign(cloth.o, { unit: w / clamp(w * fit / 560, 0.95, 2.2), zoom: c[3] * fit * (small && mine ? 0.82 : 1), cx: small ? 0.5 : c[4], cy: tight ? (mine ? 0.375 : 0.415) : small && s > CARDS + 0.3 && s < END ? 1.02 : c[5] });
+      Object.assign(cloth.o, { unit: w / clamp(w * fit / 560, 0.95, 2.2), zoom: c[3] * fit * (small && mine ? 0.82 : 1), cx: small ? 0.5 : c[4], cy: tight ? (mine ? 0.375 : 0.415) : c[5] });
       cloth.quiet = 0; cloth.wake();
 
       const tone = TONE[look()][cur.fabric]; knob.style.setProperty("--fab", tone);
@@ -1397,7 +1408,7 @@ footer a{color:var(--muted)}
 
       const show = s > CARDS && s < END; cardBox.style.visibility = show ? "" : "hidden"; cardBox.inert = !show;
       if (show) cards.forEach((q, i) => {
-        const inn = ease((s - CARDS - 0.05 - i * 0.07) / 0.4), aim = q.extra + 180 * ease((s - 13.85 - i * 0.16) / 0.3);
+        const inn = ease((s - CARDS - i * 0.07) / 0.4), aim = q.extra + 180 * ease((s - 13.85 - i * 0.16) / 0.3);
         if (reduce) q.a = aim; else { q.v += ((aim - q.a) * 130 - q.v * 15) * dt; q.a += q.v * dt; }
         q.el.style.transform = `translateY(${((1 - inn) * 95).toFixed(2)}vh) rotateZ(${((i - 1) * 5 * (1 - inn)).toFixed(2)}deg) rotateY(${q.a.toFixed(2)}deg)`;
       });
