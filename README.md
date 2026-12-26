@@ -3,7 +3,7 @@
 *trapo (n.): Spanish for rag. Throw one over your sound.*
 
 TRAPO is an audio effect that works like real cloth. Pick a fabric, choose how many layers,
-and hear your sound soften, thicken and breathe. Free during the beta.
+and hear your sound soften, thicken and breathe. Free.
 
 - **Website:** https://tavolagos.github.io/trapo
 - **Download:** [latest version](https://github.com/tavolagos/trapo/releases/latest) for Mac and Windows (VST3, AU, CLAP, standalone)

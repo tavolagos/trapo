@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRAPO by Chunche Labs: throw one over your sound</title>
-<meta name="description" content="TRAPO is an audio effect that works like real cloth. Pick a fabric, choose how many layers, and hear your sound soften, thicken and breathe. Free during the beta. VST3, AU and CLAP for Mac and Windows.">
+<meta name="description" content="TRAPO is an audio effect that works like real cloth. Pick a fabric, choose how many layers, and hear your sound soften, thicken and breathe. Free. VST3, AU and CLAP for Mac and Windows.">
 <meta property="og:title" content="TRAPO by Chunche Labs">
-<meta property="og:description" content="An audio effect that works like real cloth. Throw one over your sound. Free during the beta.">
+<meta property="og:description" content="An audio effect that works like real cloth. Throw one over your sound. Free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tavolagos.github.io/trapo/">
 <meta property="og:image" content="https://tavolagos.github.io/trapo/assets/img/share.jpg">
@@ -248,6 +248,39 @@ header.top.lit .brand,header.top.lit .brand i,header.top.lit nav.links>a:not(.bt
   #intro .btn{padding:11px 18px;font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.head i.l,.head p{transition:none!important}}
+/* ---- the air behind everything: a lamp and three faint tints of the fabrics, drifting ---- */
+.air{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.air i{position:absolute;display:block;will-change:transform,opacity}
+.air .lamp{inset:-4%;background:radial-gradient(ellipse 58% 62% at 50% 52%,rgba(255,254,249,.5),rgba(255,254,249,.2) 45%,rgba(255,254,249,0) 75%);opacity:.85}
+.air .edge{inset:0;background:radial-gradient(ellipse 78% 82% at 50% 50%,rgba(112,84,46,0) 52%,rgba(112,84,46,.035) 78%,rgba(112,84,46,.09) 118%)}
+.air .t{width:78vmax;height:78vmax;border-radius:50%;transition:opacity 1.2s ease}
+.air .t1{left:-26vmax;top:-24vmax;background:radial-gradient(circle,rgba(226,160,146,.16),rgba(226,160,146,0) 66%);animation:air1 38s ease-in-out infinite alternate}
+.air .t2{right:-28vmax;top:4vmax;background:radial-gradient(circle,rgba(208,160,80,.15),rgba(208,160,80,0) 66%);animation:air2 47s ease-in-out infinite alternate}
+.air .t3{left:14vmax;bottom:-46vmax;background:radial-gradient(circle,rgba(126,146,178,.13),rgba(126,146,178,0) 66%);animation:air3 56s ease-in-out infinite alternate}
+.air .u{opacity:0;width:78vmax;height:78vmax;border-radius:50%;transition:opacity 1.2s ease}
+.air .u1{left:-24vmax;top:-26vmax;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 66%);animation:air1 38s ease-in-out infinite alternate}
+.air .u2{right:-26vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(52,28,20,.085),rgba(52,28,20,0) 66%);animation:air2 47s ease-in-out infinite alternate}
+.air.tint .t{opacity:0} .air.tint .u{opacity:1} .air.tint .lamp{filter:none}
+[data-theme="night"] .air .lamp{background:radial-gradient(ellipse 58% 62% at 50% 52%,rgba(255,222,172,.085),rgba(255,222,172,.035) 45%,rgba(255,222,172,0) 75%)}
+[data-theme="night"] .air .edge{background:radial-gradient(ellipse 78% 82% at 50% 50%,rgba(0,0,0,0) 50%,rgba(0,0,0,.11) 80%,rgba(0,0,0,.25) 118%)}
+[data-theme="night"] .air .t1{background:radial-gradient(circle,rgba(190,110,96,.085),rgba(190,110,96,0) 66%)}
+[data-theme="night"] .air .t2{background:radial-gradient(circle,rgba(196,142,66,.07),rgba(196,142,66,0) 66%)}
+[data-theme="night"] .air .t3{background:radial-gradient(circle,rgba(96,122,172,.08),rgba(96,122,172,0) 66%)}
+[data-theme="night"] .air .u1{background:radial-gradient(circle,rgba(255,236,214,.05),rgba(255,236,214,0) 66%)}
+[data-theme="night"] .air .u2{background:radial-gradient(circle,rgba(0,0,0,.18),rgba(0,0,0,0) 66%)}
+@keyframes air1{from{transform:translate(0,0)}to{transform:translate(24vmax,15vmax)}}
+@keyframes air2{from{transform:translate(0,0)}to{transform:translate(-22vmax,17vmax)}}
+@keyframes air3{from{transform:translate(0,0)}to{transform:translate(20vmax,-18vmax)}}
+.air.still i{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.air i{animation:none!important}}
+/* ---- a finished beat ---- */
+.wasabi{--accent:#7d9a2f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 44px;align-items:center;margin-top:20px;padding:30px 34px}
+[data-theme="night"] .wasabi{--accent:#a9cb52}
+.wasabi .name{font:700 clamp(32px,4vw,48px)/1.1 "Libre Baskerville",Georgia,serif;margin-top:4px} .wasabi .spec{height:104px} .wasabi .note{font-size:18.5px;color:var(--soft)}
+@media(max-width:860px){.wasabi{grid-template-columns:1fr;padding:22px}}
+/* ---- the update list ---- */
+.joinform{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 300px} .joinform input{flex:1 1 190px;min-width:0;min-height:50px;font:inherit;font-size:19px;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:99px;padding:8px 20px} .joinform[hidden]{display:none}
+.joinform input:focus-visible{outline:2px dashed var(--ink);outline-offset:3px} .joinform .say{flex-basis:100%;margin:0;font-style:italic;font-size:17px;color:var(--muted)} .joinform .say:empty{display:none}
 /* ---- film grain ---- */
 .grain{position:fixed;inset:-130px;z-index:95;pointer-events:none;opacity:.09;background-size:170px 170px;animation:grain .9s steps(1) infinite;will-change:transform}
 [data-theme="night"] .grain{opacity:.055}
@@ -398,6 +431,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 
+<div class="air" aria-hidden="true"><i class="t t1"></i><i class="t t2"></i><i class="t t3"></i><i class="u u1"></i><i class="u u2"></i><i class="lamp"></i><i class="edge"></i></div>
 <header class="top" id="top">
   <div class="bar">
     <a class="brand" href="#"><b>TRAPO</b><i>by Chunche Labs</i></a>
@@ -437,7 +471,7 @@ footer a{color:var(--muted)}
   <div class="head" data-s="10.5 11.95"><h2 data-i18n="s.you">Your turn.</h2><p data-i18n="s.pyou">Any fabric, any thickness, any weight. Every sound is a real render.</p></div>
   <div class="head" data-s="11.95 13.05"><h2 data-i18n="s.press">Meet the weight.</h2><p data-i18n="s.ppress">Press: a compressor that sits on the cloth.</p></div>
   <div class="head" data-s="13.12 14.8"><h2 data-i18n="s.cards">Every card has a back.</h2><p data-i18n="s.pcards">Tap one to turn it over.</p></div>
-  <div class="head" data-s="14.8 99"><h2 data-i18n="s.end">Throw one over your sound.</h2><p data-i18n="dl.title">Free while it's in beta</p></div>
+  <div class="head" data-s="14.8 99"><h2 data-i18n="s.end">Throw one over your sound.</h2><p data-i18n="dl.title">Free. Really.</p></div>
   <div id="intro"><p data-i18n="s.pitch">TRAPO is an audio effect that works like real cloth over a speaker.</p><div class="cta" data-downloads></div><span class="cue" data-i18n="s.cue">scroll to look underneath</span></div>
   <button id="snd" type="button" aria-pressed="false">sound on</button>
   <svg class="bigknob" id="knob" viewBox="0 0 230 230" role="slider" tabindex="-1" aria-label="Thickness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="t.knob">
@@ -507,6 +541,15 @@ footer a{color:var(--muted)}
         <div class="spec-wrap"><canvas class="spec" aria-hidden="true"></canvas><div class="spec-legend" aria-hidden="true"><span><i></i><span data-i18n="sp.fill">what you hear</span></span><span><i class="line"></i><span data-i18n="sp.line">the other one</span></span></div></div>
         <div class="note" data-i18n="l.note4">The party next door.</div>
       </div>
+    </div>
+    <div class="clip wasabi sheet reveal" data-clip data-cycle="16.1345" data-dry="wasabi-dry" data-wet="wasabi-wet">
+      <div>
+        <div class="src" data-i18n="l.wsrc">a finished beat</div><div class="name">Wasabi</div>
+        <div class="note" data-i18n="l.wnote">Beat stitched by <a href="https://www.instagram.com/tavolagoss/" target="_blank" rel="noopener">tavolagos</a>. Six of its eight tracks wear a TRAPO, and this switch takes them all off at once.</div>
+        <div class="row"><button class="play" type="button" aria-label="Play Wasabi"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></button><div class="progress" aria-hidden="true"><i></i></div></div>
+        <div class="row2"><button class="switch" type="button" role="switch" aria-checked="true"><span class="track"><span class="knob"></span></span><span class="lbl">TRAPO on</span></button></div>
+      </div>
+      <div class="spec-wrap"><canvas class="spec" aria-hidden="true"></canvas><div class="spec-legend" aria-hidden="true"><span><i></i><span data-i18n="sp.fill">what you hear</span></span><span><i class="line"></i><span data-i18n="sp.line">the other one</span></span></div></div>
     </div>
   </div>
 </section>
@@ -621,8 +664,8 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <h2 class="reveal" data-i18n="q.title">Questions?</h2>
     <div class="faq reveal">
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q1">Is it really free?</button><div class="faq-a"><div data-i18n="a1"><p>Yes. TRAPO is free while it's in beta, and you can use it on any music, personal or commercial, released or not.</p><p>Download it during the beta and you're an early user: when TRAPO becomes paid, you keep getting every future update at no cost. People who join after the beta will pay. In return, tell me what you think, what breaks and what you'd love it to do.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q2">My Mac says the installer "can't be opened"</button><div class="faq-a"><div data-i18n="a2"><p>This beta isn't signed with an Apple Developer ID yet. Open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway next to the message about TRAPO. On Windows, if you see "Windows protected your PC", click More info, then Run anyway. It's safe; "Read me first.txt" in the download walks you through it.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q1">Is it really free?</button><div class="faq-a"><div data-i18n="a1"><p>Yes. TRAPO is free, updates included, and you can use it on any music, personal or commercial, released or not.</p><p>In return, tell me what you think, what breaks and what you'd love it to do.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q2">My Mac says the installer "can't be opened"</button><div class="faq-a"><div data-i18n="a2"><p>TRAPO isn't signed with an Apple Developer ID yet. Open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway next to the message about TRAPO. On Windows, if you see "Windows protected your PC", click More info, then Run anyway. It's safe; "Read me first.txt" in the download walks you through it.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q3">Which music software does it work in?</button><div class="faq-a"><div data-i18n="a3"><p>Anything that loads VST3, AU or CLAP plug-ins: Ableton Live, Logic Pro, GarageBand, FL Studio, Bitwig, Reaper, Cubase, Studio One and more. There's also a standalone app. Mac: macOS 11 or newer, Apple Silicon and Intel. Windows: 10 or newer, 64-bit.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q4">I don't see TRAPO in Ableton</button><div class="faq-a"><div data-i18n="a4"><p>Open Settings (Preferences on Windows), then Plug-Ins, turn on "Use VST3 Plug-In System Folders" and press Rescan. TRAPO is listed under Chunche Labs.</p></div></div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" data-i18n="q5">Will my old projects still sound the same after an update?</button><div class="faq-a"><div data-i18n="a5"><p>Yes. Projects and presets keep their exact sound; new options start the way they sounded before. Projects made with TRAPO's working name, Cloth, open with TRAPO too.</p></div></div></div>
@@ -639,10 +682,11 @@ footer a{color:var(--muted)}
     <p class="req reveal"><span data-version data-i18n="v.latest">Latest version</span> · <a href="https://github.com/tavolagos/trapo/releases" data-i18n="dl.all">all versions</a><span data-i18n="dl.req"> · macOS 11+ (Apple Silicon and Intel) · Windows 10+ (64-bit)</span></p>
     <div class="join sheet reveal">
       <div>
-        <h3 data-i18n="j.h">Join the early-user list</h3>
-        <p data-i18n="j.p">Early users keep getting updates free, even after TRAPO becomes paid. Send one email so I know where to reach you: one short note per release, nothing else.</p>
+        <h3 data-i18n="j.h">Know when TRAPO changes</h3>
+        <p data-i18n="j.p">One short email when a new version comes out. Nothing else.</p>
       </div>
-      <a class="btn" data-join href="mailto:tavolagoss.beats@gmail.com?subject=TRAPO%20early-user%20list&amp;body=Please%20add%20me%20to%20the%20TRAPO%20early-user%20list."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="j.btn">Join by email</span></a>
+      <a class="btn" data-join href="mailto:tavolagoss.beats@gmail.com?subject=TRAPO%20update%20list&amp;body=Please%20add%20me%20to%20the%20TRAPO%20update%20list."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="j.btn">Join by email</span></a>
+      <form class="joinform" method="post" target="_blank" hidden><input type="email" name="email_address" required autocomplete="email" placeholder="you@email.com" aria-label="Your email" data-i18n-aria="j.mail"><button class="btn primary" type="submit" data-i18n="j.go">Keep me posted</button><p class="say" aria-live="polite"></p></form>
     </div>
   </div>
 </section>
@@ -678,14 +722,15 @@ footer a{color:var(--muted)}
     "h.kicker": "trapo (m.): pedazo de tela que sirve para todo.",
     "h.title": "Échale un trapo<br>a tu sonido.",
     "h.pitch": "Un efecto de audio que funciona como tela de verdad. Elige una tela, decide cuántas capas, y escucha tu batería, tus teclados o tu voz suavizarse, engrosarse y respirar, como cuando le tiras algo encima al parlante.",
-    "v.beta": "Gratis durante la beta", "v.latest": "Última versión",
+    "v.beta": "Gratis", "v.latest": "Última versión",
     "h.formats": " · VST3, AU y CLAP · Mac y Windows",
     "h.what": "<b>Breathing Blanket</b> sobre el beat completo. El fantasma escucha contigo.",
     "l.title": "Escucha la diferencia.",
     "l.lede": "Dale play y luego apaga y enciende TRAPO. El mismo loop, con y sin la tela. El dibujo muestra lo que cambia.",
     "l.src1": "batería", "l.src2": "teclados", "l.src3": "bajo", "l.src4": "el beat completo",
     "l.note1": "Un loop boom-bap se vuelve suave, con aire de cuarto.", "l.note2": "Un piano eléctrico se vuelve cálido y cercano.",
-    "l.note3": "Un bajo de sintetizador se redondea, con los agudos guardados.", "l.note4": "La fiesta del vecino.",
+    "l.note3": "Un bajo de sintetizador se redondea, con los agudos guardados.", "l.note4": "La fiesta del vecino.", "l.wsrc": "un beat terminado",
+    "l.wnote": "Beat cosido por <a href=\"https://www.instagram.com/tavolagoss/\" target=\"_blank\" rel=\"noopener\">tavolagos</a>. Seis de sus ocho pistas llevan un TRAPO, y este interruptor los quita todos a la vez.",
     "sp.fill": "lo que escuchas", "sp.line": "la otra versión",
     "t.p0": "apagado", "t.p1": "ligero", "t.p2": "fuerte", "t.phint": "el compresor: una pesa sobre la tela",
     "t.hint": "arrástrala, usa el scroll o las flechas",
@@ -714,9 +759,9 @@ footer a{color:var(--muted)}
     "w.more": "Todas las versiones, con descargas:",
     "q.title": "¿Preguntas?",
     "q1": "¿De verdad es gratis?",
-    "a1": "<p>Sí. TRAPO es gratis mientras está en beta, y puedes usarlo en cualquier música, personal o comercial, publicada o no.</p><p>Si lo descargas durante la beta, eres un usuario temprano: cuando TRAPO pase a ser de pago, seguirás recibiendo todas las actualizaciones sin costo. Quienes lleguen después de la beta pagarán. A cambio, cuéntame qué te parece, qué falla y qué te encantaría que hiciera.</p>",
+    "a1": "<p>Sí. TRAPO es gratis, con todo y actualizaciones, y puedes usarlo en cualquier música, personal o comercial, publicada o no.</p><p>A cambio, cuéntame qué te parece, qué falla y qué te encantaría que hiciera.</p>",
     "q2": "Mi Mac dice que el instalador \"no se puede abrir\"",
-    "a2": "<p>Esta beta todavía no está firmada con un Developer ID de Apple. Abre Ajustes del Sistema, luego Privacidad y seguridad, baja y haz clic en Abrir de todos modos junto al mensaje sobre TRAPO. En Windows, si ves \"Windows protegió tu PC\", haz clic en Más información y luego en Ejecutar de todas formas. Es seguro; el archivo \"Read me first.txt\" de la descarga te guía paso a paso.</p>",
+    "a2": "<p>TRAPO todavía no está firmado con un Developer ID de Apple. Abre Ajustes del Sistema, luego Privacidad y seguridad, baja y haz clic en Abrir de todos modos junto al mensaje sobre TRAPO. En Windows, si ves \"Windows protegió tu PC\", haz clic en Más información y luego en Ejecutar de todas formas. Es seguro; el archivo \"Read me first.txt\" de la descarga te guía paso a paso.</p>",
     "q3": "¿En qué programas de música funciona?",
     "a3": "<p>En cualquiera que cargue plugins VST3, AU o CLAP: Ableton Live, Logic Pro, GarageBand, FL Studio, Bitwig, Reaper, Cubase, Studio One y más. También hay una app independiente. Mac: macOS 11 o más nuevo, Apple Silicon e Intel. Windows: 10 o más nuevo, de 64 bits.</p>",
     "q4": "No veo TRAPO en Ableton",
@@ -725,29 +770,29 @@ footer a{color:var(--muted)}
     "a5": "<p>Sí. Los proyectos y presets conservan su sonido exacto; las opciones nuevas arrancan como sonaban antes. Los proyectos hechos con el nombre de trabajo de TRAPO, Cloth, también se abren con TRAPO.</p>",
     "q6": "¿Cómo reporto un problema?",
     "a6": "<p>En TRAPO, haz clic en el ? sobre el parlante y luego en \"report a problem\": se abre un correo con tu versión, tu computadora y tu DAW ya escritos. También puedes <a href=\"https://github.com/tavolagos/trapo/issues/new/choose\">usar el formulario en GitHub</a> o escribir a <a href=\"mailto:tavolagoss.beats@gmail.com\">tavolagoss.beats@gmail.com</a>.</p>",
-    "dl.title": "Gratis mientras está en beta", "dl.lede": "El zip trae el instalador, el manual y un breve \"Read me first\".",
+    "dl.title": "Gratis. De verdad.", "dl.lede": "El zip trae el instalador, el manual y un breve \"Read me first\".",
     "dl.all": "todas las versiones", "dl.req": " · macOS 11+ (Apple Silicon e Intel) · Windows 10+ (64 bits)",
-    "j.h": "Únete a la lista de usuarios tempranos",
-    "j.p": "Los usuarios tempranos siguen recibiendo actualizaciones gratis, incluso cuando TRAPO pase a ser de pago. Manda un correo para que sepa dónde encontrarte: una nota corta por versión, nada más.",
-    "j.btn": "Unirme por correo",
+    "j.h": "Entérate cuando TRAPO cambie",
+    "j.p": "Un correo corto cuando salga una versión nueva. Nada más.",
+    "j.btn": "Unirme por correo", "j.go": "Avísenme",
     "ft.tm": "VST es una marca de Steinberg Media Technologies GmbH. Audio Unit es una marca de Apple Inc. Tipografías EB Garamond y Libre Baskerville (SIL Open Font License)."
   };
   const ES_ARIA = {
     "h.video": "La ventana de TRAPO: una tela de lana con ojos de fantasma sobre un parlante, con una pesa encima, respirando con el beat",
-    "h.play": "Reproducir el beat", "t.play": "Reproducir la demo de telas", "t.knob": "Thickness", "t.press": "Press", "t.pic": "La tela en TRAPO, con la tela y el grosor elegidos", "p.play": "Reproducir los presets", "p.group": "Preset"
+    "h.play": "Reproducir el beat", "j.mail": "Tu correo", "t.play": "Reproducir la demo de telas", "t.knob": "Thickness", "t.press": "Press", "t.pic": "La tela en TRAPO, con la tela y el grosor elegidos", "p.play": "Reproducir los presets", "p.group": "Preset"
   };
   const WORDS = {
     en: { dl: k => `Download for ${k === "mac" ? "Mac" : "Windows"}`, ver: v => `Free · version ${v}`, flip: "turn the card over", flipBack: "turn it back",
           front: "on the front", back: "on the back", card: (k, side) => `The ${k} card, ${side}`, play: "Play", pause: "Pause",
           title: "TRAPO by Chunche Labs: throw one over your sound",
-          desc: "TRAPO is an audio effect that works like real cloth. Pick a fabric, choose how many layers, and hear your sound soften, thicken and breathe. Free during the beta. VST3, AU and CLAP for Mac and Windows.",
-          join: "mailto:tavolagoss.beats@gmail.com?subject=TRAPO%20early-user%20list&body=Please%20add%20me%20to%20the%20TRAPO%20early-user%20list.",
+          desc: "TRAPO is an audio effect that works like real cloth. Pick a fabric, choose how many layers, and hear your sound soften, thicken and breathe. Free. VST3, AU and CLAP for Mac and Windows.",
+          join: "mailto:tavolagoss.beats@gmail.com?subject=TRAPO%20update%20list&body=Please%20add%20me%20to%20the%20TRAPO%20update%20list.",
           workflow: "Everything around the sound.", layers: n => `${n.toFixed(1)} layers` },
     es: { dl: k => `Descargar para ${k === "mac" ? "Mac" : "Windows"}`, ver: v => `Gratis · versión ${v}`, flip: "voltear la tarjeta", flipBack: "volver al frente",
           front: "al frente", back: "atrás", card: (k, side) => `La tarjeta ${k}, ${side === "front" ? "frente" : "reverso"}`, play: "Reproducir", pause: "Pausa",
           title: "TRAPO de Chunche Labs: échale un trapo a tu sonido",
-          desc: "TRAPO es un efecto de audio que funciona como tela de verdad. Elige una tela, decide cuántas capas, y escucha tu sonido suavizarse, engrosarse y respirar. Gratis durante la beta. VST3, AU y CLAP para Mac y Windows.",
-          join: "mailto:tavolagoss.beats@gmail.com?subject=TRAPO%20lista%20de%20usuarios%20tempranos&body=Por%20favor%20agr%C3%A9game%20a%20la%20lista%20de%20usuarios%20tempranos%20de%20TRAPO.",
+          desc: "TRAPO es un efecto de audio que funciona como tela de verdad. Elige una tela, decide cuántas capas, y escucha tu sonido suavizarse, engrosarse y respirar. Gratis. VST3, AU y CLAP para Mac y Windows.",
+          join: "mailto:tavolagoss.beats@gmail.com?subject=TRAPO%20lista%20de%20novedades&body=Por%20favor%20agr%C3%A9game%20a%20la%20lista%20de%20novedades%20de%20TRAPO.",
           workflow: "Todo lo que rodea al sonido.", layers: n => `${n.toFixed(1).replace(".", ",")} capas` }
   };
   const FAB = {
@@ -1015,8 +1060,9 @@ footer a{color:var(--muted)}
     g.beginPath(); g.moveTo(0, h);
     for (let i = 0; i < BANDS; i++) g.lineTo(x(i), y(heard[i]));
     g.lineTo(w, h); g.closePath();
-    g.globalAlpha = 0.55; g.fillStyle = colours.accent; g.fill(); g.globalAlpha = 1;
-    g.strokeStyle = colours.accent; g.lineWidth = 1.5; g.beginPath();
+    const acc = !cv.closest(".wasabi") ? colours.accent : document.documentElement.dataset.theme === "night" ? "#a9cb52" : "#7d9a2f";
+    g.globalAlpha = 0.55; g.fillStyle = acc; g.fill(); g.globalAlpha = 1;
+    g.strokeStyle = acc; g.lineWidth = 1.5; g.beginPath();
     for (let i = 0; i < BANDS; i++) i ? g.lineTo(x(i), y(heard[i])) : g.moveTo(0, y(heard[0]));
     g.stroke();
     if (other) {
@@ -1026,7 +1072,7 @@ footer a{color:var(--muted)}
     }
   };
   // before you press play: the loop's average spectrum, measured from the same files, drawn faintly
-  const IDLE = {"hero-dry": "6767757575757575737372726865656767666666656461616359556060565652515252495249484841414134373633323330302927282726262626252525262626262626262627262626262627272626", "hero-wet": "7070777777777777747473736965656767676868676663626561566161575752515252495148464639383830333127252521211815151210080603010000000000000000000000000000000000000000", "drums-dry": "6767757575757575696963636262626260575453555546413633323029272625242423232322222222232222222323232323242324242424252424252525252625252626262626262726272726272626", "drums-wet": "6666747474747474686863636161615957535049515141342926252323212121201919181818181818181818171817171717171616161615161414131312121010080806050402000000000000000000", "keys-dry": "0606060609090915151919193030495861657171716969717368637171666659626259576159575742474718403122212502070700000000000000000000000000000000000000000000000000000000", "keys-wet": "2222222222222224242626273333495862667272727272747671677474696960595952535856525235343406271104000300000000000000000000000000000000000000000000000000000000000000", "bass-dry": "2929515166666674747575757164667171717272706764676965596262585758545856555451505047454540424339383934353329312726262521212018171314131009090605020301000000000000", "bass-wet": "2929515166666674747575757164667171717171706663666864576161575656525554525248464643414135363732313024252217171210090600000000000000000000000000000000000000000000", "beat-dry": "6767757575757575737372726865656767666666656461616359556060565652515252495249484841414134373633323329302927282726272626252526262626262626262626262626272626272725", "beat-wet": "7575828282818181737367676155555757565858575551504743343030181716161614090507070500000000000000000000000000000000000000000000000000000000000000000000000000000000"};
+  const IDLE = {"wasabi-dry": "6868787879797979737370727272727067636363616262646362615953606055565252505355535343444341505143444341373838383839364038353437353433363234323030302923211713090300", "wasabi-wet": "6868787879797979747470727272727067636363616262646362615953606054565252495053515138413835414233343432283031313234303432292930292827302627252424232217141106020000", "hero-dry": "6767757575757575737372726865656767666666656461616359556060565652515252495249484841414134373633323330302927282726262626252525262626262626262627262626262627272626", "hero-wet": "7070777777777777747473736965656767676868676663626561566161575752515252495148464639383830333127252521211815151210080603010000000000000000000000000000000000000000", "drums-dry": "6767757575757575696963636262626260575453555546413633323029272625242423232322222222232222222323232323242324242424252424252525252625252626262626262726272726272626", "drums-wet": "6666747474747474686863636161615957535049515141342926252323212121201919181818181818181818171817171717171616161615161414131312121010080806050402000000000000000000", "keys-dry": "0606060609090915151919193030495861657171716969717368637171666659626259576159575742474718403122212502070700000000000000000000000000000000000000000000000000000000", "keys-wet": "2222222222222224242626273333495862667272727272747671677474696960595952535856525235343406271104000300000000000000000000000000000000000000000000000000000000000000", "bass-dry": "2929515166666674747575757164667171717272706764676965596262585758545856555451505047454540424339383934353329312726262521212018171314131009090605020301000000000000", "bass-wet": "2929515166666674747575757164667171717171706663666864576161575656525554525248464643414135363732313024252217171210090600000000000000000000000000000000000000000000", "beat-dry": "6767757575757575737372726865656767666666656461616359556060565652515252495249484841414134373633323329302927282726272626252526262626262626262626262626272626272725", "beat-wet": "7575828282818181737367676155555757565858575551504743343030181716161614090507070500000000000000000000000000000000000000000000000000000000000000000000000000000000"};
   const idleOf = n => Array.from({ length: BANDS }, (_, i) => +IDLE[n].substr(i * 2, 2) / 99);
   const drawRest = cv => {
     const card = cv.closest("[data-dry]");
@@ -1042,19 +1088,20 @@ footer a{color:var(--muted)}
       this.el = el; this.names = names; this.sel = names[0]; this.nodes = null;
       this.prog = $(".progress i", el); this.canvas = opts.canvas || $("canvas.spec", el);
       this.other = opts.other || (sel => sel === names[0] ? names[1] : names[0]);
+      this.cyc = opts.cycle || CYCLE; this.from = this.cyc * 0.5; this.till = this.cyc * 1.5;     // most loops are 4 bars at 88 bpm; Wasabi is 8 at 119
       this.video = opts.video || null;
       this.btn = opts.btn || $(".play", el); this.own = !!opts.btn;     // the story's button writes its own words
       this.near = opts.near || null;               // sorts the loops by how soon they're needed: the first three start, the rest arrive while it plays
       this.resolve = opts.resolve || (g => g);     // what to play while a wanted loop is still on its way
     }
     addSrc(n, buf, t, p, gain) {
-      const c = audioCtx(), nodes = this.nodes, s = c.createBufferSource(); s.buffer = buf; s.loop = true; s.loopStart = LOOP_START; s.loopEnd = Math.min(LOOP_END, buf.duration);
+      const c = audioCtx(), nodes = this.nodes, s = c.createBufferSource(); s.buffer = buf; s.loop = true; s.loopStart = this.from; s.loopEnd = Math.min(this.till, buf.duration);
       const g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(gain, t, 0.015);
       const an = c.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0.8; an.minDecibels = -110; an.maxDecibels = -10;
       s.connect(g).connect(nodes.master); s.connect(an).connect(sink); s.start(t, Math.min(p, buf.duration - 0.01));
       nodes.srcs[n] = s; nodes.gains[n] = g; nodes.ans[n] = an;
     }
-    where(t) { const pos = t - this.nodes.t0; return pos < LOOP_END ? Math.max(0, pos) : LOOP_START + ((pos - LOOP_START) % CYCLE); }
+    where(t) { const pos = t - this.nodes.t0; return pos < this.till ? Math.max(0, pos) : this.from + ((pos - this.from) % this.cyc); }
     async fill() {
       const nodes = this.nodes, names = this.names;
       for (const n of this.near(names)) {
@@ -1084,7 +1131,7 @@ footer a{color:var(--muted)}
       const out = c.createAnalyser(); out.fftSize = 2048; out.smoothingTimeConstant = 0.5; master.connect(out);
       this.nodes = { master, out, t0, srcs: {}, gains: {}, ans: {} };
       first.forEach((n, i) => {
-        const s = c.createBufferSource(); s.buffer = bufs[i]; s.loop = true; s.loopStart = LOOP_START; s.loopEnd = Math.min(LOOP_END, bufs[i].duration);
+        const s = c.createBufferSource(); s.buffer = bufs[i]; s.loop = true; s.loopStart = this.from; s.loopEnd = Math.min(this.till, bufs[i].duration);
         const g = c.createGain(); g.gain.value = this.gainsWanted ? (this.gainsWanted[n] || 0) : (n === this.sel ? 1 : 0);
         const an = c.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0.8; an.minDecibels = -110; an.maxDecibels = -10;
         s.connect(g).connect(master); s.connect(an).connect(sink); s.start(t0, 0);
@@ -1144,9 +1191,9 @@ footer a{color:var(--muted)}
     tick() {
       if (!this.nodes) return;
       const pos = audioCtx().currentTime - this.nodes.t0;
-      const p = pos < LOOP_END ? Math.max(0, pos) : LOOP_START + ((pos - LOOP_START) % CYCLE);   // position in the file
-      const inCycle = p % CYCLE;
-      if (this.prog) this.prog.style.transform = `scaleX(${(inCycle / CYCLE).toFixed(4)})`;
+      const p = pos < this.till ? Math.max(0, pos) : this.from + ((pos - this.from) % this.cyc);   // position in the file
+      const inCycle = p % this.cyc;
+      if (this.prog) this.prog.style.transform = `scaleX(${(inCycle / this.cyc).toFixed(4)})`;
       if (this.canvas && this.nodes.ans[this.sel]) {   // (during a fabric swap the new loops may not be there yet)
         const o = this.other(this.sel);
         drawSpectrum(this.canvas, spectrum(this.nodes.ans[this.sel]), o && this.nodes.ans[o] ? spectrum(this.nodes.ans[o]) : null);
@@ -1154,7 +1201,7 @@ footer a{color:var(--muted)}
       if (this.video) {                            // keep the picture on the beat it was drawn to
         const v = this.video();
         if (v && v.readyState >= 2 && !v.seeking) {
-          let d = v.currentTime - inCycle; d -= Math.round(d / CYCLE) * CYCLE;
+          let d = v.currentTime - inCycle; d -= Math.round(d / this.cyc) * this.cyc;
           if (Math.abs(d) > 0.07) v.currentTime = inCycle;
           if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
         }
@@ -1188,7 +1235,7 @@ footer a{color:var(--muted)}
   /* before / after cards: one play button, an on/off switch */
   $$("[data-clip]").forEach(card => {
     const dry = card.dataset.dry, wet = card.dataset.wet;
-    const lp = new Looper(card, [wet, dry]);
+    const lp = new Looper(card, [wet, dry], { cycle: +card.dataset.cycle || 0 });
     $(".play", card).addEventListener("click", () => lp.toggle());
     wireSwitch($(".switch", card), on => lp.select(on ? wet : dry));
   });
@@ -1268,7 +1315,7 @@ footer a{color:var(--muted)}
     /* ---- the cloth ---- */
     const REST = "8376573935282926312323235128252325262309078280735346323428280978725349393439331210100819272625232222827858473534303034333025542527252627261106727755554335353220058369584731354428141008062325262623222299735742382923242624232445362522242526110775846551353726292507866857493630493613090907272826272622229268503439352723242725213928242022222208067189605039363025200788695748363344311211080625302626252222", restAt = t => +REST.substr(Math.floor(t % CYCLE / CYCLE * 200) * 2, 2) / 99;
     const cv = $("#live"), cloth = new TrapoCloth(cv, { paper: false, maxDpr: 1.5, liftH: 3.4 });
-    let level = 0, clock = 0, mouse = [0, 0], uYaw = 0, uPitch = 0, setYaw = cloth.yaw, setPitch = cloth.pitch;
+    let glow = 0, level = 0, clock = 0, mouse = [0, 0], uYaw = 0, uPitch = 0, setYaw = cloth.yaw, setPitch = cloth.pitch;
     cloth.level = dt => { clock += dt; const an = lp.nodes && (lp.nodes.ans["beat-dry"] || lp.nodes.out), v = an ? peakOf(an) : reduce ? 0 : restAt(clock) * 0.55; return level = Math.max(v, level * Math.pow(0.8, dt * 30)); };   // silent? it still moves to the beat's own loudness
     cloth.drag(cv);
     addEventListener("pointermove", e => { cloth.lookAt(e.clientX, e.clientY); mouse = [clamp((e.clientX / innerWidth - 0.5) * 2, -1, 1), clamp((e.clientY / innerHeight - 0.45) * 2, -1, 1)]; }, { passive: true });
@@ -1350,11 +1397,14 @@ footer a{color:var(--muted)}
 
     /* ---- the page takes the scene's colour, header and all ---- */
     let col = null, colKey = "", was = "";
+    const air = $(".air"), lamp = $(".air .lamp"); let lampOn = "";
     const paint = (goal, dt) => {
+      const tinted = goal !== PAPER[look()]; if (air.classList.contains("tint") !== tinted) air.classList.toggle("tint", tinted);
+      const o = (0.78 + 0.22 * (here ? Math.min(1, glow) : 0)).toFixed(2); if (o !== lampOn) lamp.style.opacity = lampOn = o;       // the lamp breathes with the beat
       if (!col || was !== look()) { col = goal.slice(); was = look(); }
       const k = reduce ? 1 : 1 - Math.exp(-dt * 6); col = col.map((v, i) => Math.abs(goal[i] - v) < 0.4 ? goal[i] : v + (goal[i] - v) * k);
       const key = col.map(v => Math.round(v)).join(",") + header.classList.contains("lit"); if (key === colKey) return; colKey = key;
-      const c = col.map(v => Math.round(v)); document.body.style.background = `rgb(${c})`; header.style.background = header.classList.contains("lit") ? "transparent" : `rgba(${c},.8)`;
+      const c = col.map(v => Math.round(v)); document.body.style.background = `rgb(${c})`; header.style.background = header.classList.contains("lit") ? "transparent" : `rgba(${c},.66)`;
     };
 
     /* ---- every frame ---- */
@@ -1366,10 +1416,11 @@ footer a{color:var(--muted)}
       for (const c of chapters) { const r = c.el.getBoundingClientRect(), v = Math.min(vh, r.bottom) - Math.max(0, r.top); if (v > seen) { seen = v; best = c; c.r = r; } }
       if (wanted && !lp.nodes && best && seen > vh * 0.55) startSound(); else if (lp.nodes && seen < vh * 0.25) lp.stop();     // the story's sound belongs to the story
       if (!best) { header.classList.remove("lit"); paint(PAPER[look()], dt); return; }
+      glow = Math.max(level, glow * Math.exp(-dt / 0.25));
       const raw = best.a + clamp(-best.r.top / Math.max(1, best.r.height - stage.offsetHeight)) * (best.b - best.a), old = s;
       if (best !== here) { here = best; best.el.prepend(stage); s = raw; } else s += (raw - s) * (reduce ? 1 : 1 - Math.exp(-dt * 10));
       const ds = here === best ? clamp((s - old) / dt, -20, 20) : 0;
-      slow = slow * 0.98 + dt * 0.02; if (slow > 0.024 && cloth.o.maxDpr > 1) cloth.o.maxDpr = 1;      // a slower device gets a lighter drawing
+      slow = slow * 0.98 + dt * 0.02; if (slow > 0.024 && cloth.o.maxDpr > 1) { cloth.o.maxDpr = 1; air.classList.add("still"); }      // a slower device gets a lighter drawing
 
       heads.forEach(h => on(h.el, s >= h.a && s < h.b));
       const inKnob = s >= 3.75 && s < FAB0 - 0.05, fi = clamp(Math.floor((s - FAB0) / FABL), 0, 4), inFab = s >= FAB0 && s < YOU, mine = s >= YOU && s < BEND;
@@ -1521,15 +1572,37 @@ footer a{color:var(--muted)}
 
   /* ---------- socials: fill these in and they show up in the footer ---------- */
   const SOCIALS = [
-    // ["Instagram", "https://www.instagram.com/..."],
-    // ["TikTok", "https://www.tiktok.com/@..."],
-    // ["X", "https://x.com/..."],
+    ["Instagram", "https://www.instagram.com/tavolagoss/"],
+    ["TikTok", "https://www.tiktok.com/@tavolagos"],
   ];
   $$("[data-social]").forEach(el => {
     if (!SOCIALS.length) return;
     el.innerHTML = SOCIALS.map(([n, u]) => `<a href="${u}" rel="me noopener" target="_blank">${n}</a>`).join("");
     el.hidden = false;
   });
+
+  /* ---------- visitor counter (GoatCounter, no cookies): put the site code here, the part before .goatcounter.com ---------- */
+  const COUNTER = "";
+  if (COUNTER && location.hostname === "tavolagos.github.io") {
+    const c = document.createElement("script"); c.async = true; c.src = "https://gc.zgo.at/count.js"; c.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`; document.body.append(c);
+  }
+
+  /* ---------- the update list (Kit): put the form's number here; until then the email button stays ---------- */
+  const SIGNUP = "";
+  const jf = $(".joinform");
+  if (SIGNUP) {
+    jf.action = `https://app.kit.com/forms/${SIGNUP}/subscriptions`; jf.hidden = false; $("[data-join]").hidden = true; $("[data-join]").style.display = "none";
+    jf.addEventListener("submit", async e => {
+      e.preventDefault(); const say = $(".say", jf), es = lang === "es", b = $("button", jf); b.disabled = true;
+      try {
+        const r = await fetch(jf.action, { method: "POST", body: new FormData(jf), headers: { Accept: "application/json" } });
+        if (!r.ok) throw 0;
+        const j = await r.json().catch(() => ({})); if (j.status !== "success") throw 0;
+        say.textContent = es ? "¡Listo! Revisa tu correo: puede que tengas que confirmar." : "You're in! Check your inbox, you may need to confirm."; jf.reset();
+      } catch (x) { jf.submit(); }                  // no answer we can read: let Kit's own page finish it, in a new tab
+      b.disabled = false;
+    });
+  }
 
   /* ---------- questions ---------- */
   $$(".faq-q").forEach(q => q.addEventListener("click", () => q.setAttribute("aria-expanded", q.getAttribute("aria-expanded") !== "true")));
